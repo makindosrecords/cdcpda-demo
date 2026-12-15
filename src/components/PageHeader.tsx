@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Photo } from "./ui";
+import { StreetGridWatermark } from "./MotionAndGrid";
 
 /**
  * Every page opens with the full organization name on first reference (an RFP requirement).
@@ -24,8 +25,9 @@ export function PageHeader({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="grain border-b border-[var(--color-rule)]">
-      <div className={`wrap pt-6 pb-8 md:pt-8 md:pb-10 grid gap-8 ${image ? "lg:grid-cols-[1.35fr_0.85fr] items-center" : ""}`}>
+    <section className="grain relative overflow-hidden border-b border-[var(--color-rule)]">
+      <StreetGridWatermark />
+      <div className={`wrap relative z-10 pt-6 pb-8 md:pt-8 md:pb-10 grid gap-8 ${image ? "lg:grid-cols-[1.35fr_0.85fr] items-center" : ""}`}>
         <div>
           <nav aria-label="Breadcrumb" className="mb-3">
             <ol className="flex flex-wrap items-center gap-1 text-sm text-[var(--color-ink-3)]">

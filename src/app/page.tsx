@@ -3,6 +3,7 @@ import { ArrowRight, Heart, DoorOpen, FileSearch, MessageSquareQuote, Building2,
 import { Photo, SectionHead, SampleTag } from "@/components/ui";
 import { HomeHero } from "@/components/HomeHero";
 import { NextMeeting } from "@/components/EventBits";
+import { CountUp, StreetGridDivider } from "@/components/MotionAndGrid";
 import { HomeEvents, OpenRfp, TenantCount } from "./home-client";
 import { site } from "@/data/site";
 import { mckinneyQuotes, LW } from "@/data/timeline";
@@ -44,7 +45,7 @@ export default function Home() {
       <HomeHero />
 
       {/* BEAT 2 — PEOPLE */}
-      <section aria-labelledby="people-title" className="wrap pt-16 pb-10 md:pt-20 md:pb-12">
+      <section aria-labelledby="people-title" className="wrap pt-14 pb-10 md:pt-20 md:pb-12">
         <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] items-center">
           <div className="overflow-hidden rounded-[22px] shadow-[var(--shadow-card)]">
             <Photo
@@ -57,30 +58,13 @@ export default function Home() {
           <div>
             <p className="eyebrow mb-3">A community-owned civic anchor</p>
             <h2 id="people-title" className="display-md">
-              Built for training, local leadership and belonging.
+              Built for training, local leadership{" "}
+              <span className="italic text-[var(--color-gold-ink)]">and belonging.</span>
             </h2>
             <p className="lede mt-4">
               Since 1974, generations of Central District residents have walked these stairs for vocational training, small-business support
               and neighborhood gatherings. Today, eight resident organizations call the building home.
             </p>
-            <figure className="mt-6 flex gap-4 items-center border-t border-[var(--color-rule)] pt-5">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/img/rev-mckinney-800.webp"
-                alt=""
-                width={52}
-                height={52}
-                className="archival w-13 h-13 rounded-full object-cover shrink-0 ring-2 ring-[var(--color-gold)]/60"
-              />
-              <div>
-                <blockquote className="font-display italic text-[1.15rem] md:text-[1.25rem] leading-snug text-[var(--color-ink)]">
-                  “{mckinneyQuotes[0].text}”
-                </blockquote>
-                <figcaption className="mt-1 text-xs text-[var(--color-ink-3)]">
-                  Rev. Dr. Samuel Berry McKinney, co-founder of SOIC (1966)
-                </figcaption>
-              </div>
-            </figure>
             <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
               <Link href="/about/staff-board/" className="link inline-flex items-center gap-1.5">
                 Meet our staff &amp; board <ArrowRight size={16} aria-hidden="true" />
@@ -94,7 +78,7 @@ export default function Home() {
       </section>
 
       {/* BEAT 3 — ACTION DOORS */}
-      <section aria-labelledby="doors-title" data-tour="doors" className="relative mt-6 md:mt-8">
+      <section aria-labelledby="doors-title" data-tour="doors" className="relative mt-4 md:mt-6">
         <div className="wrap">
           <h2 id="doors-title" className="sr-only">
             What brings you here
@@ -122,7 +106,7 @@ export default function Home() {
       </section>
 
       {/* CIVIC STRIP */}
-      <section aria-label="This week at the CDCPDA" className="wrap mt-14">
+      <section aria-label="This week at the CDCPDA" className="wrap mt-12 mb-16">
         <div className="grid md:grid-cols-3 gap-px bg-[var(--color-rule)] rounded-2xl overflow-hidden border border-[var(--color-rule)]">
           <div className="bg-[var(--color-paper)] p-6">
             <NextMeeting />
@@ -143,8 +127,106 @@ export default function Home() {
         </div>
       </section>
 
+      {/* RHYTHM BREAK #1 — FULL-BLEED DISPLAY QUOTE INTERLUDE */}
+      <section
+        aria-label="Rev. Dr. Samuel Berry McKinney on 23rd and Jackson"
+        className="on-dark relative overflow-hidden bg-[var(--color-forest)] text-[var(--color-paper)] py-20 md:py-28"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/img/aerial-close-1600.webp"
+          alt=""
+          loading="lazy"
+          className="absolute inset-0 w-full h-full object-cover opacity-25"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#071c13]/92 via-[#0c3324]/82 to-[#071c13]/88"
+        />
+        <div className="wrap relative z-10 max-w-4xl">
+          <p className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-gold)] mb-5">
+            23rd &amp; Jackson · Founded 1966
+          </p>
+          <blockquote className="font-display text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.12] text-white">
+            “We were able to, for 20 years, train people, and build a facility at{" "}
+            <span className="italic text-[var(--color-gold)]">23rd and Jackson.</span>”
+          </blockquote>
+          <p className="mt-6 text-sm md:text-base text-white/75">
+            — Rev. Dr. Samuel Berry McKinney, co-founder of Seattle OIC, quoted in {LW}
+          </p>
+        </div>
+      </section>
+
+      {/* BUILDING + OVERSIZED COUNT-UP NUMERALS */}
+      <section aria-labelledby="bldg-title" className="wrap py-20 md:py-24">
+        <div className="grid gap-12 lg:grid-cols-2 items-center">
+          <div className="grid grid-cols-6 grid-rows-6 gap-3 h-[440px] md:h-[520px]">
+            <Photo
+              src="/img/building-facade"
+              alt="The green and silver facade of The McKinney Center for Community & Economic Development on South Jackson Street"
+              className="col-span-4 row-span-4 w-full h-full object-cover rounded-2xl"
+            />
+            <Photo
+              src="/img/aerial-close"
+              alt="Aerial view of The McKinney Center and the Central District"
+              className="col-span-2 row-span-3 w-full h-full object-cover rounded-2xl"
+            />
+            <Photo
+              src="/img/classroom-group"
+              alt="Young adults in a classroom at The McKinney Center"
+              className="col-span-2 row-span-3 w-full h-full object-cover rounded-2xl"
+            />
+            <div className="col-span-4 row-span-2 rounded-2xl bg-[var(--color-gold-wash)] p-5 flex items-center gap-4">
+              <Building2 aria-hidden="true" className="text-[var(--color-gold-ink)] shrink-0" size={34} />
+              <p className="text-[var(--color-ink)] font-semibold leading-snug">
+                The CDCPDA owns the building outright—a permanent home for Central District organizations.
+              </p>
+            </div>
+          </div>
+          <div>
+            <p className="eyebrow mb-4">The McKinney Center for Community & Economic Development</p>
+            <h2 id="bldg-title" className="display-lg">
+              Six stories of classrooms, offices{" "}
+              <span className="italic text-[var(--color-gold-ink)]">and gathering space.</span>
+            </h2>
+            <p className="lede mt-5">
+              Used for vocational training since {site.facts.trainingSince}, the building now houses training, business incubation,
+              community programs and resident nonprofits, with rooms anyone can book.
+            </p>
+            <dl className="mt-10 grid grid-cols-3 gap-4 sm:gap-6 border-t border-[var(--color-rule)] pt-8">
+              <div>
+                <dt className="text-xs font-bold uppercase tracking-wider text-[var(--color-ink-3)]">Square feet</dt>
+                <dd className="font-display text-[clamp(2.2rem,4vw,3.5rem)] leading-none text-[var(--color-forest)] mt-2">
+                  <CountUp to={111000} />
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs font-bold uppercase tracking-wider text-[var(--color-ink-3)]">Stories</dt>
+                <dd className="font-display text-[clamp(2.2rem,4vw,3.5rem)] leading-none text-[var(--color-forest)] mt-2">
+                  <CountUp to={6} duration={700} />
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs font-bold uppercase tracking-wider text-[var(--color-ink-3)]">Resident orgs</dt>
+                <dd className="font-display text-[clamp(2.2rem,4vw,3.5rem)] leading-none text-[var(--color-forest)] mt-2">
+                  <TenantCount />
+                </dd>
+              </div>
+            </dl>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link href="/tenants/" className="btn btn-primary">
+                <Users size={18} aria-hidden="true" /> Tenant directory
+              </Link>
+              <Link href="/mckinney-center/" className="btn btn-ghost">
+                <Landmark size={18} aria-hidden="true" /> About the building
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CENTENNIAL */}
-      <section aria-labelledby="cent-title" className="on-dark bg-[var(--color-forest)] text-[var(--color-paper)] mt-24 overflow-hidden">
+      <section aria-labelledby="cent-title" className="on-dark bg-[var(--color-forest)] text-[var(--color-paper)] overflow-hidden">
         <div className="wrap py-20 md:py-28 grid gap-14 lg:grid-cols-[0.9fr_1.1fr] items-center">
           <figure className="relative max-w-md">
             <div className="absolute -inset-3 border border-[var(--color-gold)]/50 rounded-[26px] translate-x-4 translate-y-4" aria-hidden="true" />
@@ -159,7 +241,8 @@ export default function Home() {
           <div>
             <p className="eyebrow mb-4">The McKinney Centennial · 1926 to 2026</p>
             <h2 id="cent-title" className="display-lg">
-              A hundred years since the man who turned a church basement into a training center.
+              A hundred years since the man who turned a church basement{" "}
+              <span className="italic text-[var(--color-gold)]">into a training center.</span>
             </h2>
             <blockquote className="mt-8 border-l-4 border-[var(--color-gold)] pl-6">
               <p className="font-display text-2xl md:text-3xl leading-snug italic">“{mckinneyQuotes[1].text}”</p>
@@ -178,7 +261,7 @@ export default function Home() {
                 ["2019", "CDCPDA chartered"],
               ].map(([y, t]) => (
                 <li key={y} className="bg-[var(--color-forest)] py-5">
-                  <span className="block font-display text-4xl text-[var(--color-gold)]">{y}</span>
+                  <span className="block font-display text-4xl md:text-5xl text-[var(--color-gold)]">{y}</span>
                   <span className="block text-sm text-white/80 mt-1">{t}</span>
                 </li>
               ))}
@@ -195,76 +278,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* BUILDING */}
-      <section aria-labelledby="bldg-title" className="wrap py-24">
-        <div className="grid gap-12 lg:grid-cols-2 items-center">
-          <div className="grid grid-cols-6 grid-rows-6 gap-3 h-[460px] md:h-[540px]">
-            <Photo
-              src="/img/building-facade"
-              alt="The green and silver facade of The McKinney Center for Community & Economic Development on South Jackson Street"
-              className="col-span-4 row-span-4 w-full h-full object-cover rounded-2xl"
-            />
-            <Photo
-              src="/img/aerial-close"
-              alt="Aerial view of the McKinney Center and the Central District"
-              className="col-span-2 row-span-3 w-full h-full object-cover rounded-2xl"
-            />
-            <Photo
-              src="/img/classroom-group"
-              alt="Young adults in a classroom at the McKinney Center"
-              className="col-span-2 row-span-3 w-full h-full object-cover rounded-2xl"
-            />
-            <div className="col-span-4 row-span-2 rounded-2xl bg-[var(--color-gold-wash)] p-5 flex items-center gap-4">
-              <Building2 aria-hidden="true" className="text-[var(--color-gold-ink)] shrink-0" size={34} />
-              <p className="text-[var(--color-ink)] font-semibold leading-snug">
-                The CDCPDA owns the building outright, a permanent home for Central District organizations.
-              </p>
-            </div>
-          </div>
-          <div>
-            <p className="eyebrow mb-4">The McKinney Center for Community & Economic Development</p>
-            <h2 id="bldg-title" className="display-lg">
-              Six stories of classrooms, offices and gathering space.
-            </h2>
-            <p className="lede mt-5">
-              Used for vocational training since {site.facts.trainingSince}, the building now houses training, business incubation,
-              community programs and resident nonprofits, with rooms anyone can book.
-            </p>
-            <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-[var(--color-rule)] pt-8">
-              <div>
-                <dt className="text-sm text-[var(--color-ink-3)]">Square feet</dt>
-                <dd className="font-display text-4xl mt-1">111,000</dd>
-              </div>
-              <div>
-                <dt className="text-sm text-[var(--color-ink-3)]">Stories</dt>
-                <dd className="font-display text-4xl mt-1">6</dd>
-              </div>
-              <div>
-                <dt className="text-sm text-[var(--color-ink-3)]">Resident organizations</dt>
-                <dd className="font-display text-4xl mt-1">
-                  <TenantCount />
-                </dd>
-              </div>
-            </dl>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Link href="/tenants/" className="btn btn-primary">
-                <Users size={18} aria-hidden="true" /> Tenant directory
-              </Link>
-              <Link href="/mckinney-center/" className="btn btn-ghost">
-                <Landmark size={18} aria-hidden="true" /> About the building
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* EVENTS */}
-      <section aria-labelledby="ev-title" className="bg-[var(--color-paper-2)] py-24">
+      <section aria-labelledby="ev-title" className="bg-[var(--color-paper-2)] py-20 md:py-24">
         <div className="wrap">
           <SectionHead
             id="ev-title"
             eyebrow="Coming up"
-            title="Events and public meetings"
+            title={
+              <>
+                Events and <span className="italic text-[var(--color-gold-ink)]">public meetings</span>
+              </>
+            }
             lede="Centennial gatherings, community programs and monthly public board meetings at The McKinney Center."
             action={{ label: "Full calendar", href: "/events/" }}
           />
@@ -272,19 +296,20 @@ export default function Home() {
         </div>
       </section>
 
-      {/* GIVE */}
-      <section aria-labelledby="give-title" className="wrap py-24">
-        <div className="rounded-[28px] overflow-hidden grid lg:grid-cols-2 bg-[var(--color-forest)] on-dark text-[var(--color-paper)]">
-          <div className="p-8 md:p-14">
+      {/* RHYTHM BREAK #2 — EDGE-TO-EDGE MONTHLY GIVING BAND */}
+      <section aria-labelledby="give-title" className="on-dark bg-[var(--color-forest)] text-[var(--color-paper)]">
+        <div className="grid lg:grid-cols-2">
+          <div className="px-6 py-16 sm:px-10 md:px-16 lg:py-20 lg:pl-[max(2.5rem,calc((100vw-1240px)/2+1.25rem))] lg:pr-14 flex flex-col justify-center">
             <p className="eyebrow mb-4">Monthly giving</p>
             <h2 id="give-title" className="display-lg">
-              Keep The McKinney Center in community hands.
+              Keep The McKinney Center{" "}
+              <span className="italic text-[var(--color-gold)]">in community hands.</span>
             </h2>
-            <p className="lede mt-5">
+            <p className="lede mt-5 max-w-xl">
               Monthly gifts are the steadiest support a public authority can have. They fund programs, preservation and the
               centennial archive.
             </p>
-            <ul className="mt-8 grid gap-3">
+            <ul className="mt-8 grid gap-3 max-w-xl">
               {[
                 ["$25 a month", "helps open the building for a community event"],
                 ["$50 a month", "supports a seat in a workforce training cohort"],
@@ -299,24 +324,38 @@ export default function Home() {
             <p className="mt-3">
               <SampleTag>Sample impact figures, confirmed with CDCPDA</SampleTag>
             </p>
-            <Link href="/donate/" className="btn btn-gold mt-8">
-              <Heart size={18} aria-hidden="true" /> Become a monthly donor
-            </Link>
+            <div>
+              <Link href="/donate/" className="btn btn-gold mt-8">
+                <Heart size={18} aria-hidden="true" /> Become a monthly donor
+              </Link>
+            </div>
           </div>
-          <Photo
-            src="/img/blh-group"
-            alt="A large, smiling group of community members gathered on the McKinney Center stairs"
-            className="w-full h-full min-h-[320px] object-cover"
-          />
+          <div className="relative min-h-[360px] lg:min-h-[560px]">
+            <Photo
+              src="/img/blh-group"
+              alt="A large, smiling group of community members gathered on The McKinney Center stairs"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
         </div>
       </section>
 
+      {/* GEOGRAPHY MOTIF DIVIDER */}
+      <div className="pt-12">
+        <StreetGridDivider label="2120 S Jackson St · Seattle’s Central District" />
+      </div>
+
       {/* SOCIAL */}
-      <section aria-labelledby="soc-title" className="wrap pb-24">
+      <section aria-labelledby="soc-title" className="wrap pt-10 pb-24">
         <SectionHead
           id="soc-title"
           eyebrow="From our channels"
-          title="Life at The McKinney Center"
+          title={
+            <>
+              Life at <span className="italic text-[var(--color-gold-ink)]">The McKinney Center</span>
+            </>
+          }
           action={{ label: "Media & gallery", href: "/media/" }}
         />
         <ul className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -329,7 +368,12 @@ export default function Home() {
             <li key={src}>
               <a href={url} target="_blank" rel="noopener noreferrer" className="group block">
                 <span className="block overflow-hidden rounded-2xl">
-                  <Photo src={src} alt={alt} sizes="(min-width: 768px) 25vw, 50vw" className="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+                  <Photo
+                    src={src}
+                    alt={alt}
+                    sizes="(min-width: 768px) 25vw, 50vw"
+                    className="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                  />
                 </span>
                 <span className="mt-3 flex items-center gap-2 text-sm font-semibold">
                   <ArrowUpRight size={15} aria-hidden="true" className="text-[var(--color-green-ink)]" /> {net}

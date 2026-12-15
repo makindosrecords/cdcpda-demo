@@ -55,8 +55,8 @@ export function SiteHeader() {
           </p>
         </div>
       )}
-      <div className="hidden lg:block border-b border-[var(--color-rule)]/70 text-[0.85rem] text-[var(--color-ink-2)]">
-        <div className="wrap flex items-center justify-between py-1.5">
+      <div className="hidden lg:block border-b border-[var(--color-rule)]/70 text-[0.8rem] text-[var(--color-ink-2)]">
+        <div className="wrap flex items-center justify-between py-1">
           <p>
             The McKinney Center · 2120 S Jackson St, Seattle · Visitor parking at 2100 S Main St
           </p>
@@ -85,7 +85,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div className="wrap flex items-center justify-between gap-6 h-[72px]">
+      <div className="wrap flex items-center justify-between gap-6 h-[64px]">
         <Link href="/" className="flex items-center gap-3 shrink-0" aria-label="CDCPDA home">
           <Logo className="h-9 sm:h-10" />
         </Link>

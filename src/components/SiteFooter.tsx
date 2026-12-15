@@ -3,6 +3,7 @@ import { MapPin, Car, Mail } from "lucide-react";
 import { site, ORG_FIRST } from "@/data/site";
 import { Logo } from "./ui";
 import { NewsletterForm } from "./NewsletterForm";
+import { StreetGridWatermark } from "./MotionAndGrid";
 
 const cols = [
   {
@@ -45,8 +46,9 @@ const cols = [
 
 export function SiteFooter() {
   return (
-    <footer data-site-footer className="on-dark bg-[var(--color-forest)] text-[var(--color-paper)] mt-auto">
-      <div className="wrap py-16 grid gap-12">
+    <footer data-site-footer className="on-dark relative overflow-hidden bg-[var(--color-forest)] text-[var(--color-paper)] mt-auto">
+      <StreetGridWatermark dark />
+      <div className="wrap relative z-10 py-16 grid gap-12">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] items-start border-b border-white/15 pb-12">
           <div>
             <p className="eyebrow mb-3">The monthly dispatch</p>

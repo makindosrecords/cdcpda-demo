@@ -4,7 +4,7 @@ import { TourButton } from "./Tour";
 export function ConceptBar() {
   return (
     <div data-concept-bar className="bg-[#0a0f0c] text-[#e9e2d2] text-[0.82rem] on-dark">
-      <div className="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2">
+      <div className="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-1.5">
         <p>
           <strong className="text-[var(--color-gold)] font-bold">Concept demo</strong> by Skyline Devs for the CDCPDA website RFP. Not the
           official CDCPDA website.

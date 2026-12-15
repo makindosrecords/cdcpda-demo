@@ -216,10 +216,12 @@
   }
   @media (prefers-reduced-motion: no-preference) {
     .hero-zoom { animation: hero-zoom 2.4s var(--ease-out-quint) both; }
+    .hero-kb { animation: hero-kb 9s ease-out forwards; }
     .seal-spin { transform-origin: 100px 100px; animation: seal-spin 40s linear infinite; }
     .hero-label { animation: rise 0.9s 0.25s var(--ease-out-quint) both; }
   }
   @keyframes hero-zoom { from { transform: scale(1.06); } to { transform: scale(1); } }
+  @keyframes hero-kb { from { transform: scale(1); } to { transform: scale(1.065); } }
   @keyframes seal-spin { to { transform: rotate(360deg); } }
 
   .reveal { animation: rise 0.8s var(--ease-out-quint) both; }
