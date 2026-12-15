@@ -32,7 +32,7 @@ export default function Contact() {
                   <br />
                   {site.cityState}
                 </p>
-                <a href={site.mapUrl} rel="noopener" className="link text-sm">
+                <a href={site.mapUrl} target="_blank" rel="noopener noreferrer" className="link text-sm">
                   Get directions
                 </a>
               </div>
@@ -42,7 +42,7 @@ export default function Contact() {
               <div>
                 <h2 className="font-sans font-bold text-base">Visitor parking</h2>
                 <p>2100 S Main St, Seattle, WA 98144</p>
-                <a href={site.parkingMapUrl} rel="noopener" className="link text-sm">
+                <a href={site.parkingMapUrl} target="_blank" rel="noopener noreferrer" className="link text-sm">
                   Map to parking
                 </a>
               </div>
@@ -59,8 +59,8 @@ export default function Contact() {
             <li className="flex gap-4">
               <Clock className="text-[var(--color-green-ink)] shrink-0" aria-hidden="true" />
               <div>
-                <h2 className="font-sans font-bold text-base">Office hours and phone</h2>
-                <p className="text-[var(--color-ink-2)]">Not published on the current site. Added in discovery and managed in one place in the CMS.</p>
+                <h2 className="font-sans font-bold text-base">Office hours &amp; tours</h2>
+                <p className="text-[var(--color-ink-2)]">Monday – Friday, 9:00 AM – 5:00 PM. Email {site.email} to schedule a building tour.</p>
               </div>
             </li>
           </ul>

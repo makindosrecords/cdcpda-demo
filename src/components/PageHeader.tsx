@@ -4,8 +4,8 @@ import { Photo } from "./ui";
 import { StreetGridWatermark } from "./MotionAndGrid";
 
 /**
- * Every page opens with the full organization name on first reference (an RFP requirement).
- * Compact interior hero with immediate first paint (no fade-in delay) so primary tools sit above the fold.
+ * Unified dark-forest interior hero carrying the homepage's editorial palette,
+ * gold accents, and 23rd & Jackson watermark across every interior page.
  */
 export function PageHeader({
   eyebrow,
@@ -25,21 +25,25 @@ export function PageHeader({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="grain relative overflow-hidden border-b border-[var(--color-rule)]">
-      <StreetGridWatermark />
-      <div className={`wrap relative z-10 pt-6 pb-8 md:pt-8 md:pb-10 grid gap-8 ${image ? "lg:grid-cols-[1.35fr_0.85fr] items-center" : ""}`}>
-        <div>
+    <section className="on-dark relative overflow-hidden bg-[var(--color-forest)] text-[var(--color-paper)] border-b border-white/10">
+      <StreetGridWatermark dark />
+      <div
+        className={`wrap relative z-10 pt-7 pb-9 md:pt-9 md:pb-11 grid gap-8 ${
+          image ? "lg:grid-cols-[1.3fr_0.9fr] items-center" : ""
+        }`}
+      >
+        <div className={image ? "" : "max-w-3xl"}>
           <nav aria-label="Breadcrumb" className="mb-3">
-            <ol className="flex flex-wrap items-center gap-1 text-sm text-[var(--color-ink-3)]">
+            <ol className="flex flex-wrap items-center gap-1 text-sm text-white/70">
               <li>
-                <Link href="/" className="hover:underline">
+                <Link href="/" className="hover:text-white hover:underline">
                   Home
                 </Link>
               </li>
               {crumbs.map((c) => (
                 <li key={c.href} className="flex items-center gap-1">
                   <ChevronRight size={14} aria-hidden="true" />
-                  <Link href={c.href} className="hover:underline">
+                  <Link href={c.href} className="hover:text-white hover:underline">
                     {c.label}
                   </Link>
                 </li>
@@ -47,13 +51,23 @@ export function PageHeader({
             </ol>
           </nav>
           <p className="eyebrow mb-2">{eyebrow}</p>
-          <h1 className="display-lg max-w-4xl">{title}</h1>
+          <h1 className="display-lg max-w-4xl text-white">{title}</h1>
           <div className="lede mt-3 max-w-2xl">{intro}</div>
-          {children && <div className="mt-5 flex flex-wrap gap-3">{children}</div>}
+          {children && (
+            <div className="mt-5 flex flex-wrap gap-3 [&_.btn-primary]:bg-[var(--color-gold)] [&_.btn-primary]:text-[var(--color-ink)] [&_.btn-primary:hover]:bg-[#f4bd6f]">
+              {children}
+            </div>
+          )}
         </div>
         {image && (
-          <div className="relative">
-            <Photo src={image} alt={imageAlt} priority className="w-full aspect-[16/10] object-cover rounded-[18px] shadow-[var(--shadow-card)]" />
+          <div className="relative overflow-hidden rounded-[18px] bg-[var(--color-forest-2)] ring-1 ring-white/15 shadow-2xl">
+            <Photo
+              src={image}
+              alt={imageAlt}
+              priority
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="w-full aspect-[16/10] object-cover"
+            />
           </div>
         )}
       </div>

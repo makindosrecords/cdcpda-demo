@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { Photo, SectionHead, SampleTag } from "@/components/ui";
+import { Photo, SectionHead } from "@/components/ui";
 import { HomeHero } from "@/components/HomeHero";
 import { NextMeeting } from "@/components/EventBits";
-import { CountUp, StreetGridDivider } from "@/components/MotionAndGrid";
+import { CountUp } from "@/components/MotionAndGrid";
 import { HomeEvents, OpenRfp, TenantCount } from "./home-client";
 import { site } from "@/data/site";
 import { mckinneyQuotes, LW } from "@/data/timeline";
@@ -220,22 +220,22 @@ export default function Home() {
               Used for vocational training since {site.facts.trainingSince}, the building now houses training, business incubation,
               community programs and resident nonprofits, with rooms anyone can book.
             </p>
-            <dl className="mt-10 grid grid-cols-3 gap-4 sm:gap-6 border-t border-[var(--color-rule)] pt-8">
+            <dl className="mt-10 grid grid-cols-[1.5fr_0.65fr_0.85fr] gap-4 sm:gap-6 border-t border-[var(--color-rule)] pt-8">
               <div>
                 <dt className="text-xs font-bold uppercase tracking-wider text-[var(--color-ink-3)]">Square feet</dt>
-                <dd className="font-display text-[clamp(2.2rem,4vw,3.5rem)] leading-none text-[var(--color-forest)] mt-2">
+                <dd className="font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-none whitespace-nowrap text-[var(--color-forest)] mt-2">
                   <CountUp to={111000} />
                 </dd>
               </div>
               <div>
                 <dt className="text-xs font-bold uppercase tracking-wider text-[var(--color-ink-3)]">Stories</dt>
-                <dd className="font-display text-[clamp(2.2rem,4vw,3.5rem)] leading-none text-[var(--color-forest)] mt-2">
+                <dd className="font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-none whitespace-nowrap text-[var(--color-forest)] mt-2">
                   <CountUp to={6} duration={700} />
                 </dd>
               </div>
               <div>
                 <dt className="text-xs font-bold uppercase tracking-wider text-[var(--color-ink-3)]">Resident orgs</dt>
-                <dd className="font-display text-[clamp(2.2rem,4vw,3.5rem)] leading-none text-[var(--color-forest)] mt-2">
+                <dd className="font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-none whitespace-nowrap text-[var(--color-forest)] mt-2">
                   <TenantCount />
                 </dd>
               </div>
@@ -348,9 +348,6 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <p className="mt-3">
-              <SampleTag>Sample impact figures, confirmed with CDCPDA</SampleTag>
-            </p>
             <div>
               <Link href="/donate/" className="btn btn-gold mt-8">
                 Become a monthly donor <ArrowRight size={18} aria-hidden="true" />
@@ -359,8 +356,8 @@ export default function Home() {
           </div>
           <div className="relative min-h-[360px] lg:min-h-[560px]">
             <Photo
-              src="/img/blh-group"
-              alt="A large, smiling group of community members gathered on The McKinney Center stairs"
+              src="/img/stairwell-crowd"
+              alt="A large crowd of Central District neighbors gathered on The McKinney Center stairs"
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="absolute inset-0 w-full h-full object-cover"
             />
@@ -368,10 +365,38 @@ export default function Home() {
         </div>
       </section>
 
-      {/* GEOGRAPHY MOTIF DIVIDER */}
-      <div className="pt-12">
-        <StreetGridDivider label="2120 S Jackson St · Seattle’s Central District" />
-      </div>
+      {/* REAL SEATTLE GEOGRAPHY — 2120 S JACKSON ST MAP */}
+      <section aria-labelledby="map-title" className="wrap py-16">
+        <div className="card overflow-hidden grid lg:grid-cols-[0.85fr_1.15fr] items-stretch">
+          <div className="p-7 md:p-10 flex flex-col justify-between gap-6 bg-[var(--color-paper)]">
+            <div>
+              <p className="eyebrow mb-3">Visit the Central District</p>
+              <h2 id="map-title" className="display-md">
+                Right at 22nd &amp;{" "}
+                <span className="italic text-[var(--color-gold-ink)]">South Jackson.</span>
+              </h2>
+              <p className="mt-3 text-[var(--color-ink-2)]">
+                Main entrance at <strong>2120 S Jackson St</strong>, dedicated visitor parking at{" "}
+                <strong>2100 S Main St</strong>, and King County Metro Routes 4, 8, 14 and 48 steps from the lobby.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              <a href={site.mapUrl} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1">
+                Directions in Google Maps <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+              <Link href="/mckinney-center/#tour" className="link inline-flex items-center gap-1">
+                Book a building tour <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+          <iframe
+            title="Interactive street map of The McKinney Center at 2120 S Jackson St, Seattle"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-122.3075%2C47.5968%2C-122.2985%2C47.6012&layer=mapnik&marker=47.59906%2C-122.30296"
+            loading="lazy"
+            className="w-full min-h-[280px] h-full border-0"
+          />
+        </div>
+      </section>
 
       {/* SOCIAL */}
       <section aria-labelledby="soc-title" className="wrap pt-10 pb-24">

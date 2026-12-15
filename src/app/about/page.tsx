@@ -15,7 +15,7 @@ export default function About() {
         eyebrow="About Us"
         title={
           <>
-            A public authority with one job: <em className="text-[var(--color-green-ink)]">keep the Central District’s future local.</em>
+            A public authority with one job: <em className="text-[var(--color-gold)]">keep the Central District’s future local.</em>
           </>
         }
         intro={
