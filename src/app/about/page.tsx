@@ -48,12 +48,50 @@ export default function About() {
       </section>
 
       <section className="wrap pb-20" aria-labelledby="principles">
-        <SectionHead id="principles" eyebrow="Guiding principles" title="How we work" />
-        <ul className="grid md:grid-cols-3 gap-px bg-[var(--color-rule)] border border-[var(--color-rule)] rounded-2xl overflow-hidden">
-          {site.principles.map((p) => (
-            <li key={p.title} className="bg-[var(--color-paper)] p-8 grid gap-3 content-start border-t-4 border-t-[var(--color-forest)]">
-              <h3 className="text-2xl">{p.title}</h3>
-              <p className="text-[var(--color-ink-2)]">{p.body}</p>
+        <SectionHead
+          id="principles"
+          eyebrow="Guiding principles"
+          title={
+            <>
+              How we <span className="italic text-[var(--color-gold-ink)]">work</span>
+            </>
+          }
+        />
+        <ul className="grid md:grid-cols-3 gap-6">
+          {[
+            {
+              photo: "/img/outreach-table",
+              alt: "CDCPDA partners engaging Central District residents at a community resource table",
+              tag: "Workforce & Business",
+              ...site.principles[0],
+            },
+            {
+              photo: "/img/classroom-group",
+              alt: "Young adults participating in a training workshop inside The McKinney Center",
+              tag: "Multigenerational Learning",
+              ...site.principles[1],
+            },
+            {
+              photo: "/img/stair-team",
+              alt: "Central District leaders and staff standing together on The McKinney Center stairs",
+              tag: "Leadership & Land",
+              ...site.principles[2],
+            },
+          ].map((p) => (
+            <li key={p.title} className="card overflow-hidden flex flex-col">
+              <Photo
+                src={p.photo}
+                alt={p.alt}
+                sizes="(min-width: 768px) 33vw, 100vw"
+                className="w-full aspect-[16/10] object-cover"
+              />
+              <div className="p-6 md:p-7 grid gap-2.5 content-start flex-1">
+                <span className="font-sans text-[0.7rem] font-bold uppercase tracking-[0.16em] text-[var(--color-green-ink)]">
+                  {p.tag}
+                </span>
+                <h3 className="text-2xl leading-snug">{p.title}</h3>
+                <p className="text-[var(--color-ink-2)] text-[0.96rem]">{p.body}</p>
+              </div>
             </li>
           ))}
         </ul>
@@ -92,14 +130,37 @@ export default function About() {
       </section>
 
       <section className="wrap py-20" aria-labelledby="what">
-        <SectionHead id="what" eyebrow="What we do" title="Five commitments from our charter" />
-        <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6 border-t border-[var(--color-rule)] pt-8">
-          {site.purposes.map((p) => (
-            <li key={p} className="border-l-2 border-[var(--color-gold)] pl-5">
-              <p className="font-display text-xl leading-snug text-[var(--color-ink)]">{p}</p>
-            </li>
-          ))}
-        </ul>
+        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] items-start">
+          <div className="on-dark rounded-[22px] overflow-hidden bg-[var(--color-forest)] text-[var(--color-paper)]">
+            <Photo
+              src="/img/lounge-group"
+              alt="Community members gathered in conversation inside The McKinney Center"
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="w-full aspect-[16/10] object-cover"
+            />
+            <div className="p-7 md:p-8 grid gap-3">
+              <p className="eyebrow">Chartered 2019 · WA State Legislature</p>
+              <h2 id="what" className="display-md">
+                Five commitments from{" "}
+                <span className="italic text-[var(--color-gold)]">our charter.</span>
+              </h2>
+              <p className="text-white/80 text-[0.98rem]">
+                Every program, lease and capital investment at The McKinney Center is measured against these five statutory purposes.
+              </p>
+            </div>
+          </div>
+
+          <ul className="border-t border-[var(--color-rule)] divide-y divide-[var(--color-rule)]">
+            {site.purposes.map((p) => (
+              <li key={p} className="py-5 flex items-baseline gap-4">
+                <span aria-hidden="true" className="text-[var(--color-gold-ink)] text-sm shrink-0">
+                  ◆
+                </span>
+                <p className="font-display text-xl md:text-2xl leading-snug text-[var(--color-ink)]">{p}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section className="wrap pb-24" aria-labelledby="team-teaser">
