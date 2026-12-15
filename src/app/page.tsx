@@ -357,10 +357,10 @@ export default function Home() {
           </div>
           <div className="relative min-h-[360px] lg:min-h-[560px]">
             <Photo
-              src="/img/lounge-group"
-              alt="Central District neighbors gathered in conversation inside The McKinney Center"
+              src="/img/community-portrait"
+              alt="Smiling Central District neighbors and community members gathered inside The McKinney Center"
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className="absolute inset-0 w-full h-full object-cover"
+              className="absolute inset-0 w-full h-full object-cover object-[50%_20%]"
             />
           </div>
         </div>
