@@ -72,7 +72,7 @@ export function EventsBrowser() {
           {ref ? (
             <Success title="You’re registered" refNo={ref} onReset={() => setRef(null)} resetLabel="Register for another event">
               <p>
-                {chosen?.title}, {chosen && fmtDay(chosen.start)}. A confirmation email with a calendar invite would be sent now.
+                {`${chosen?.title ?? ""}, ${chosen ? fmtDay(chosen.start) : ""}. A confirmation email with a calendar invite would be sent now.`}
               </p>
             </Success>
           ) : (
@@ -83,7 +83,7 @@ export function EventsBrowser() {
                 <select id="rs-event" className="select" value={chosen?.id ?? ""} onChange={(e) => setRsvpId(e.target.value)}>
                   {rsvpable.map((e) => (
                     <option key={e.id} value={e.id}>
-                      {e.title}: {fmtDay(e.start)}
+                      {`${e.title}: ${fmtDay(e.start)}`}
                     </option>
                   ))}
                 </select>

@@ -49,7 +49,7 @@ export function Solicitations() {
               <a href="/contact/?topic=General%20question#form" className="btn btn-ghost btn-sm">
                 <MessageCircleQuestion size={16} aria-hidden="true" /> Ask a question
               </a>
-              <p className="text-sm text-[var(--color-ink-3)]">Contact: {s.contact}. Submit proposals as a single PDF to info@cdcpda.org.</p>
+              <p className="text-sm text-[var(--color-ink-3)]">{`Contact: ${s.contact}. Submit proposals as a single PDF to info@cdcpda.org.`}</p>
             </div>
           </article>
         );
@@ -60,7 +60,7 @@ export function Solicitations() {
           <ul className="grid gap-2">
             {closed.map((s) => (
               <li key={s.id} className="card p-5">
-                {s.title}: closed {fmtDate(s.due.slice(0, 10))}, evaluation underway
+                {`${s.title}: closed ${fmtDate(s.due.slice(0, 10))}, evaluation underway`}
               </li>
             ))}
           </ul>

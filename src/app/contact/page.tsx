@@ -61,7 +61,7 @@ export default function Contact() {
               <Clock className="text-[var(--color-green-ink)] shrink-0" aria-hidden="true" />
               <div>
                 <h2 className="font-sans font-bold text-base">Office hours &amp; tours</h2>
-                <p className="text-[var(--color-ink-2)]">Monday – Friday, 9:00 AM – 5:00 PM. Email {site.email} to schedule a building tour.</p>
+                <p className="text-[var(--color-ink-2)]">{`Monday – Friday, 9:00 AM – 5:00 PM. Email ${site.email} to schedule a building tour.`}</p>
               </div>
             </li>
           </ul>

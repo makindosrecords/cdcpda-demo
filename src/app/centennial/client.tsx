@@ -75,7 +75,7 @@ export function Timeline() {
               <h3 className="text-2xl md:text-[1.7rem]">{e.title}</h3>
               <p className="mt-2 text-[var(--color-ink-2)]">{e.body}</p>
               <p className="mt-2 text-sm text-[var(--color-ink-3)]">
-                <span className="font-semibold">Source:</span> {e.source}
+                {`Source: ${e.source}`}
               </p>
             </div>
           </li>

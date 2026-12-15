@@ -67,7 +67,7 @@ export default function Packet() {
             </tbody>
           </table>
           <p className="mt-3 text-sm text-[var(--color-ink-3)]">
-            Add-ons: {addOns.map((a) => `${a.label} ${money(a.price)} ${a.unit}`).join(" · ")}. Nonprofit full-day rate is 20% off.
+            {`Add-ons: ${addOns.map((a) => `${a.label} ${money(a.price)} ${a.unit}`).join(" · ")}. Nonprofit full-day rate is 20% off.`}
           </p>
         </section>
 
@@ -84,7 +84,7 @@ export default function Packet() {
           <div>
             <h2 className="text-2xl mb-3">Getting here</h2>
             <p>
-              Main entrance: {site.address}
+              {`Main entrance: ${site.address}`}
               <br />
               Visitor parking: 2100 S Main St
               <br />

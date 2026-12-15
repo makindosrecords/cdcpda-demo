@@ -103,7 +103,8 @@ export default function StayInvolved() {
           {site.social.map((s) => (
             <li key={s.name}>
               <a href={s.url} rel="noopener" className="btn btn-ghost">
-                {s.name} <span className="font-normal opacity-70">{s.handle}</span>
+                {`${s.name} `}
+                <span className="font-normal opacity-70">{s.handle}</span>
               </a>
             </li>
           ))}

@@ -313,14 +313,15 @@ export function RentExperience() {
                     Send an inquiry
                   </h2>
                   <p className="text-[var(--color-ink-2)] mt-1">
-                    For <strong>{room.name}</strong>
+                    {"For "}
+                    <strong>{room.name}</strong>
                     {priced && (
                       <>
-                        {" "}
-                        · estimate <strong>{money(total)}</strong>
+                        {" · estimate "}
+                        <strong>{money(total)}</strong>
                       </>
                     )}
-                    . Required fields are marked.
+                    {". Required fields are marked."}
                   </p>
                 </div>
                 <ErrorSummary errors={errors} />
@@ -383,7 +384,8 @@ function Field({
   return (
     <div className="field">
       <label htmlFor={id}>
-        {label} {req ? <span className="text-[var(--color-clay)]" aria-hidden="true">*</span> : <span className="font-normal text-[var(--color-ink-3)]">(optional)</span>}
+        {`${label} `}
+        {req ? <span className="text-[var(--color-clay)]" aria-hidden="true">*</span> : <span className="font-normal text-[var(--color-ink-3)]">(optional)</span>}
       </label>
       <input
         id={id}

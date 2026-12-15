@@ -58,11 +58,11 @@ export default function DoingBusiness() {
                 business days: by providing the records, acknowledging the request with an estimated date, or explaining any exemption.
               </p>
               <p>
-                Many records are already online.{" "}
+                {"Many records are already online. "}
                 <Link href="/meetings/#archive" className="link">
                   Search the archive first
-                </Link>{" "}
-                and you may not need to wait.
+                </Link>
+                {" and you may not need to wait."}
               </p>
             </div>
             <ul className="mt-8 grid gap-4">

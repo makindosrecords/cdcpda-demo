@@ -146,7 +146,7 @@ export default function Guide() {
               <span className="chip chip-clay justify-self-start">{f.area}</span>
               <div>
                 <p className="font-semibold">{f.issue}</p>
-                <p className="text-sm text-[var(--color-ink-3)] mt-1">Where: {f.where}</p>
+                <p className="text-sm text-[var(--color-ink-3)] mt-1">{`Where: ${f.where}`}</p>
               </div>
               <p className="text-[var(--color-ink-2)]">
                 <span className="font-semibold text-[var(--color-green-ink)]">Fix: </span>

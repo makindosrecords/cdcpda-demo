@@ -117,7 +117,7 @@ export function StoryForm() {
           aria-describedby="a-count"
         />
         <p id="a-count" className="hint" aria-live="polite">
-          {MAX - v.text.length} characters left
+          {`${MAX - v.text.length} characters left`}
         </p>
         {errors["a-text"] && <p className="error-text">{errors["a-text"]}</p>}
       </div>
@@ -190,10 +190,9 @@ export function StoryWall() {
               <span className="chip">{s.decade}</span>
               {s.sample ? <SampleTag /> : <span className="chip chip-gold">New</span>}
             </div>
-            <blockquote className="font-display text-xl leading-snug">“{s.text}”</blockquote>
+            <blockquote className="font-display text-xl leading-snug">{`“${s.text}”`}</blockquote>
             <p className="text-sm text-[var(--color-ink-3)]">
-              {s.name}, {s.role.toLowerCase()}
-              {s.trade ? `, ${s.trade}` : ""}
+              {`${s.name}, ${s.role.toLowerCase()}${s.trade ? `, ${s.trade}` : ""}`}
             </p>
           </li>
         ))}

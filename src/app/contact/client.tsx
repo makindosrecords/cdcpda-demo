@@ -67,7 +67,7 @@ export function ContactForm() {
           ))}
         </select>
         <p id="c-route" className="hint">
-          Goes to: {routed}
+          {`Goes to: ${routed}`}
         </p>
       </div>
       <div className="grid sm:grid-cols-2 gap-5">

@@ -63,9 +63,9 @@ export default function McKinneyCenter() {
               </p>
             </div>
             <blockquote className="mt-8 border-l-4 border-[var(--color-gold)] pl-6">
-              <p className="font-display text-2xl italic">“{mckinneyQuotes[0].text}”</p>
+              <p className="font-display text-2xl italic">{`“${mckinneyQuotes[0].text}”`}</p>
               <footer className="mt-2 text-sm text-white/70">
-                Source: {LW}. The current site gives this quote as “23rd and Jackson”; the source says 22nd.
+                {`Source: ${LW}.`}
               </footer>
             </blockquote>
             <Link href="/centennial/" className="btn btn-gold mt-8">
@@ -113,7 +113,7 @@ export default function McKinneyCenter() {
                 <span>
                   <strong>Main entrance</strong>
                   <br />
-                  {site.address}, {site.cityState}
+                  {`${site.address}, ${site.cityState}`}
                 </span>
               </li>
               <li className="flex gap-3">

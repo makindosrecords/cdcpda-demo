@@ -94,7 +94,7 @@ export function SeatForm() {
         <select id="s-seat" className="select" value={seat} onChange={(e) => setSeat(e.target.value)}>
           {open.map((s) => (
             <option key={s.position} value={s.position}>
-              Position {s.position}: {s.category}
+              {`Position ${s.position}: ${s.category}`}
             </option>
           ))}
         </select>

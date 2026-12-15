@@ -18,8 +18,8 @@ export default function Centennial() {
             <nav aria-label="Breadcrumb" className="mb-6 text-sm text-white/70">
               <Link href="/" className="hover:underline">
                 Home
-              </Link>{" "}
-              › History
+              </Link>
+              {" › History"}
             </nav>
             <p className="eyebrow mb-5">The McKinney Centennial Exhibit</p>
             <p className="font-display text-[clamp(4rem,13vw,10rem)] leading-[0.85] text-[var(--color-gold)] tracking-tight" aria-hidden="true">
@@ -94,10 +94,9 @@ export default function Centennial() {
       <section className="wrap py-20 grid gap-10 lg:grid-cols-2" aria-label="In his words">
         {mckinneyQuotes.map((q) => (
           <figure key={q.text} className="card p-8 md:p-10">
-            <blockquote className="font-display text-3xl leading-snug">“{q.text}”</blockquote>
+            <blockquote className="font-display text-3xl leading-snug">{`“${q.text}”`}</blockquote>
             <figcaption className="mt-5 text-sm text-[var(--color-ink-3)]">
-              Rev. Dr. Samuel B. McKinney
-              {q.context ? `, ${q.context.charAt(0).toLowerCase() + q.context.slice(1)}` : ""}. {LW}.
+              {`Rev. Dr. Samuel B. McKinney${q.context ? `, ${q.context.charAt(0).toLowerCase() + q.context.slice(1)}` : ""}. ${LW}.`}
             </figcaption>
           </figure>
         ))}

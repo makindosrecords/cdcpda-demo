@@ -276,7 +276,7 @@ export default function Home() {
               <span className="italic text-[var(--color-gold)]">into a training center.</span>
             </h2>
             <blockquote className="mt-8 border-l-4 border-[var(--color-gold)] pl-6">
-              <p className="font-display text-2xl md:text-3xl leading-snug italic">“{mckinneyQuotes[1].text}”</p>
+              <p className="font-display text-2xl md:text-3xl leading-snug italic">{`“${mckinneyQuotes[1].text}”`}</p>
               <footer className="mt-3 text-sm text-white/70">
                 {`Rev. Dr. Samuel B. McKinney${
                   mckinneyQuotes[1].context
@@ -430,7 +430,7 @@ export default function Home() {
                 </span>
                 <span className="mt-3 flex items-center gap-2 text-sm font-semibold">
                   <ArrowUpRight size={15} aria-hidden="true" className="text-[var(--color-green-ink)]" /> {net}
-                  <span className="sr-only">(opens CDCPDA on {net})</span>
+                  <span className="sr-only">{`(opens CDCPDA on ${net})`}</span>
                 </span>
               </a>
             </li>

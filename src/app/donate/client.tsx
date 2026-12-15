@@ -136,7 +136,7 @@ export function GiveBuilder() {
                 }}
                 className="min-h-16 rounded-2xl border-2 border-[var(--color-rule)] font-display text-2xl hover:border-[var(--color-ink-3)] aria-pressed:border-[var(--color-forest)] aria-pressed:bg-[var(--color-green-wash)]"
               >
-                ${a}
+                {`$${a}`}
               </button>
             ))}
           </div>

@@ -60,12 +60,11 @@ export function Portal() {
             <p className="eyebrow mb-4">Public Authority · Board Portal</p>
             <h1 className="display-xl">Board Portal</h1>
             <p className="lede mt-5 max-w-xl">
-              A secure area for board members of the Central District Community Preservation & Development Authority (CDCPDA): meeting
-              packets, draft minutes and committee materials that aren’t yet public. Public records are on the{" "}
+              {"A secure area for board members of the Central District Community Preservation & Development Authority (CDCPDA): meeting packets, draft minutes and committee materials that aren’t yet public. Public records are on the "}
               <Link href="/meetings/" className="link">
-                Minutes & Agendas
-              </Link>{" "}
-              page.
+                Minutes &amp; Agendas
+              </Link>
+              {" page."}
             </p>
             <ul className="mt-8 grid gap-3 text-[var(--color-ink-2)]">
               <li className="flex gap-3">

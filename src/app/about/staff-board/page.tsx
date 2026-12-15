@@ -91,7 +91,7 @@ export default function StaffBoard() {
                 {s.name ? initials(s.name) : s.position}
               </span>
               <div className="grid gap-1">
-                <p className="text-sm font-semibold text-[var(--color-ink-3)]">Position {s.position}</p>
+                <p className="text-sm font-semibold text-[var(--color-ink-3)]">{`Position ${s.position}`}</p>
                 <h3 className="text-xl">{s.name ?? "Open seat"}</h3>
                 <p className="text-[var(--color-ink-2)] text-[0.96rem]">{s.category}</p>
                 {s.office && <span className="chip chip-dark justify-self-start mt-1">{s.office}</span>}

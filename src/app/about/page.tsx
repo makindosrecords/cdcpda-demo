@@ -140,8 +140,8 @@ export default function About() {
             />
             <div className="p-7 md:p-8 grid gap-3">
               <p className="eyebrow">Chartered 2019 · WA State Legislature</p>
-              <h2 id="what" className="display-md">
-                Five commitments from{" "}
+              <h2 id="what" className="display-md" aria-label="Five commitments from our charter.">
+                {"Five commitments from "}
                 <span className="italic text-[var(--color-gold)]">our charter.</span>
               </h2>
               <p className="text-white/80 text-[0.98rem]">
