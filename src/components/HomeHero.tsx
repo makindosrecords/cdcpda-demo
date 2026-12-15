@@ -88,7 +88,7 @@ export function HomeHero() {
       <div className="grid lg:grid-cols-[0.95fr_1.05fr] min-h-[540px] lg:min-h-[600px] lg:max-h-[720px]">
         {/* Left: Clean editorial copy column (zero text over faces) */}
         <div className="relative flex items-center px-6 py-12 sm:px-10 md:py-16 lg:pl-[max(2.5rem,calc((100vw-1240px)/2+1.25rem))] lg:pr-12">
-          <StreetGridWatermark dark />
+          <StreetGridWatermark dark align="left" />
           <div className="relative z-10 max-w-xl">
             <p className="font-sans text-[0.76rem] font-bold tracking-[0.18em] uppercase text-[var(--color-gold)]">
               2120 S Jackson St · Seattle’s Central District

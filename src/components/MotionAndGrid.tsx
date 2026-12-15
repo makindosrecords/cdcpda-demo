@@ -56,15 +56,25 @@ export function StreetGridDivider({
 /**
  * Quiet background street-grid watermark for interior headers and footer.
  */
-export function StreetGridWatermark({ dark = false }: { dark?: boolean }) {
-  const stroke = dark ? "rgba(237,170,80,0.14)" : "rgba(12,51,36,0.08)";
+export function StreetGridWatermark({
+  dark = false,
+  align = "right",
+}: {
+  dark?: boolean;
+  align?: "left" | "right";
+}) {
+  const stroke = dark ? "rgba(242,185,94,0.12)" : "rgba(8,77,54,0.08)";
+  const posClass =
+    align === "left"
+      ? "left-0 -translate-x-[38%] opacity-75"
+      : "right-0";
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 800 320"
       fill="none"
-      className="pointer-events-none absolute right-0 top-0 h-full w-[520px] max-w-[70vw] object-cover"
-      preserveAspectRatio="xMaxYMid slice"
+      className={`pointer-events-none absolute top-0 h-full w-[520px] max-w-[70vw] object-cover ${posClass}`}
+      preserveAspectRatio={align === "left" ? "xMinYMid slice" : "xMaxYMid slice"}
     >
       {/* Orthogonal Central District block pattern */}
       <line x1="40" y1="60" x2="800" y2="60" stroke={stroke} strokeWidth="1" />
@@ -84,11 +94,11 @@ export function StreetGridWatermark({ dark = false }: { dark?: boolean }) {
         width="136"
         height="56"
         rx="4"
-        fill={dark ? "rgba(237,170,80,0.09)" : "rgba(0,168,108,0.08)"}
-        stroke={dark ? "rgba(237,170,80,0.35)" : "rgba(0,112,74,0.28)"}
+        fill={dark ? "rgba(242,185,94,0.05)" : "rgba(0,168,108,0.08)"}
+        stroke={dark ? "rgba(242,185,94,0.22)" : "rgba(0,107,68,0.28)"}
         strokeWidth="1.2"
       />
-      <circle cx="660" cy="220" r="5" fill="var(--color-gold)" opacity="0.65" />
+      <circle cx="660" cy="220" r="4" fill="var(--color-gold)" opacity="0.4" />
     </svg>
   );
 }
