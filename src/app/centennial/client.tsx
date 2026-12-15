@@ -57,10 +57,10 @@ export function Timeline() {
       <ol ref={railRef} className="relative grid gap-0" aria-live="polite">
         {/* Track */}
         <span aria-hidden="true" className="absolute left-[88px] md:left-[140px] top-2 bottom-2 w-px bg-[var(--color-ink)]/15" />
-        {/* Self-drawing gold/emerald progress line */}
+        {/* Self-drawing brand emerald progress line */}
         <span
           aria-hidden="true"
-          className="absolute left-[87.5px] md:left-[139.5px] top-2 bottom-2 w-[2px] bg-[var(--color-green-ink)] origin-top transition-transform duration-150 ease-out"
+          className="absolute left-[87.5px] md:left-[139.5px] top-2 bottom-2 w-[2.5px] bg-[var(--color-green)] origin-top transition-transform duration-150 ease-out"
           style={{ transform: `scaleY(${progress})` }}
         />
 

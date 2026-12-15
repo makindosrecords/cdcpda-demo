@@ -153,7 +153,7 @@ export function HomeHero() {
           })}
 
           {/* Subtle bottom-right caption + WCAG 2.2.2 Pause/Play control */}
-          <div className="absolute bottom-4 right-4 z-[4] flex items-center gap-3 bg-[#071c13]/82 backdrop-blur-sm border border-white/15 rounded-full px-3.5 py-2 text-xs text-white/90">
+          <div className="absolute bottom-4 right-4 z-[4] flex items-center gap-3 bg-[#053324]/85 backdrop-blur-sm border border-white/15 rounded-full px-3.5 py-2 text-xs text-white/90">
             <span className="hidden sm:inline font-medium">{FRAMES[index].caption}</span>
             <div className="flex items-center gap-1.5" role="group" aria-label="Hero photograph switcher">
               {FRAMES.map((f, i) => (

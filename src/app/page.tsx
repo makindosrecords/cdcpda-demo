@@ -160,7 +160,7 @@ export default function Home() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#071c13]/92 via-[#0c3324]/82 to-[#071c13]/88"
+          className="absolute inset-0 bg-gradient-to-r from-[#053324]/92 via-[#084d36]/84 to-[#053324]/88"
         />
         <div className="wrap relative z-10 max-w-4xl">
           <p className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-gold)] mb-5">
@@ -224,19 +224,19 @@ export default function Home() {
             <dl className="mt-10 grid grid-cols-[1.5fr_0.65fr_0.85fr] gap-4 sm:gap-6 border-t border-[var(--color-rule)] pt-8">
               <div>
                 <dt className="text-xs font-bold uppercase tracking-wider text-[var(--color-ink-3)]">Square feet</dt>
-                <dd className="font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-none whitespace-nowrap text-[var(--color-forest)] mt-2">
+                <dd className="font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-none whitespace-nowrap text-[var(--color-green-ink)] mt-2">
                   <CountUp to={111000} />
                 </dd>
               </div>
               <div>
                 <dt className="text-xs font-bold uppercase tracking-wider text-[var(--color-ink-3)]">Stories</dt>
-                <dd className="font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-none whitespace-nowrap text-[var(--color-forest)] mt-2">
+                <dd className="font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-none whitespace-nowrap text-[var(--color-green-ink)] mt-2">
                   <CountUp to={6} duration={700} />
                 </dd>
               </div>
               <div>
                 <dt className="text-xs font-bold uppercase tracking-wider text-[var(--color-ink-3)]">Resident orgs</dt>
-                <dd className="font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-none whitespace-nowrap text-[var(--color-forest)] mt-2">
+                <dd className="font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-none whitespace-nowrap text-[var(--color-green-ink)] mt-2">
                   <TenantCount />
                 </dd>
               </div>

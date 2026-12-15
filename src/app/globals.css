@@ -10,24 +10,24 @@
   --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
   --font-sans: var(--font-public), system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --color-paper: #f7f2e8;
-  --color-paper-2: #efe6d3;
-  --color-paper-3: #e4d8bf;
-  --color-rule: #d8cbb0;
-  --color-ink: #14201a;
-  --color-ink-2: #3c4a42;
-  --color-ink-3: #5d675f;
+  --color-paper: #faf8f4;
+  --color-paper-2: #f0ece3;
+  --color-paper-3: #e3dccf;
+  --color-rule: #d8d0c1;
+  --color-ink: #12211b;
+  --color-ink-2: #384942;
+  --color-ink-3: #57665f;
 
-  --color-forest: #0c3324;
-  --color-forest-2: #12422f;
-  --color-forest-3: #1d5a41;
-  --color-green: #00a86c; /* brand: use on dark grounds or as large shapes */
-  --color-green-ink: #00704a; /* brand green darkened for AA text on paper */
-  --color-green-wash: #dcefe4;
+  --color-forest: #084d36;
+  --color-forest-2: #0b5e42;
+  --color-forest-3: #0e6e4e;
+  --color-green: #00a86c; /* CDCPDA true brand emerald: accent rules, active nav, stat highlights */
+  --color-green-ink: #006b44; /* darkened CDCPDA emerald for AA text on light surfaces */
+  --color-green-wash: #dff4ea;
 
-  --color-gold: #edaa50; /* brand accent: on dark grounds */
-  --color-gold-ink: #7a480c; /* AA text on paper and gold wash */
-  --color-gold-wash: #f8e6c6;
+  --color-gold: #f2b95e; /* bright heritage amber-gold for high contrast on deep emerald */
+  --color-gold-ink: #7d4a08; /* AA text on light surfaces */
+  --color-gold-wash: #f9ead0;
 
   --color-clay: #a63e22;
   --color-clay-wash: #f5dccf;
@@ -80,6 +80,9 @@
   .wrap-narrow { width: min(100% - 2.5rem, 820px); margin-inline: auto; }
 
   .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     font-family: var(--font-sans);
     font-size: 0.8rem;
     font-weight: 700;
@@ -87,7 +90,15 @@
     text-transform: uppercase;
     color: var(--color-green-ink);
   }
+  .eyebrow::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    background: var(--color-green);
+    flex: none;
+  }
   .on-dark .eyebrow { color: var(--color-gold); }
+  .on-dark .eyebrow::before { background: var(--color-green); }
 
   .display-xl { font-size: clamp(2.6rem, 6.2vw, 5.4rem); }
   .display-lg { font-size: clamp(2.1rem, 4.4vw, 3.6rem); }
