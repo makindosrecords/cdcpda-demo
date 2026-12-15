@@ -38,7 +38,7 @@ export function TenantBrowser() {
             <input id="t-search" type="search" className="input !pl-11" placeholder="Try “reentry”, “homeowners” or “309”" value={q} onChange={(e) => setQ(e.target.value)} />
           </div>
         </div>
-        <div className="grid md:grid-cols-[1fr_auto] gap-5">
+        <div className="grid gap-3 items-start">
           <div role="group" aria-label="Filter by type" className="seg">
             {cats.map((c) => (
               <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)}>
