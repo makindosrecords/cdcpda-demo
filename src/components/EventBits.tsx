@@ -86,7 +86,7 @@ export function NextMeeting({ dark = false }: { dark?: boolean }) {
   const { upcoming, now } = useEventSplit();
   const m = upcoming.find((e) => e.category === "Public Board Meeting");
   if (!m) return null;
-  const agendaPosted = toDate(m.start).getTime() - now < 48 * 3600_000;
+  const agendaPosted = toDate(m.start).getTime() - now < 24 * 3600_000;
   return (
     <div className="grid gap-1">
       <p className={`text-sm font-bold uppercase tracking-wider ${dark ? "text-[var(--color-gold)]" : "text-[var(--color-green-ink)]"}`}>
@@ -99,7 +99,7 @@ export function NextMeeting({ dark = false }: { dark?: boolean }) {
         6:00 to 8:00 PM at the McKinney Center · <span className="font-semibold">{relDays(m.start, now)}</span>
       </p>
       <p className={`text-sm ${dark ? "text-white/70" : "text-[var(--color-ink-3)]"}`}>
-        {agendaPosted ? "Agenda posted. " : "Agenda posts 48 hours before. "}
+        {agendaPosted ? "Agenda posted. " : "Agenda posts 24 hours before. "}
         <Link href={`/meetings/#${m.id}`} className="link">
           {agendaPosted ? "Read the agenda" : "Meeting details"}
         </Link>

@@ -29,7 +29,7 @@ const coverage: [string, string, string][] = [
   ["Stay Involved", "/stay-involved/", "Newsletter (Constant Contact), volunteering, board seat interest"],
   ["Contact", "/contact/", "Topic routing, address, parking, map"],
   ["Board Portal", "/board-portal/", "Working two-step sign-in, role-based documents, meeting RSVP"],
-  ["Meeting Minutes & Agendas", "/meetings/", "Schedule with 48-hour agenda logic, full-text records search"],
+  ["Meeting Minutes & Agendas", "/meetings/", "Schedule with 24-hour agenda logic (RCW 42.30.077), full-text records search"],
   ["Doing Business with the CDCPDA", "/doing-business/", "Live RFP deadline, RCW 42.56 records requests, vendor alerts"],
   ["Analytics & conversion tracking", "/admin/#analytics", "Donations, rentals, newsletter, events, stories and records, all tracked"],
   ["Staff-run updates", "/admin/", "Events, tenants, rates, records, stories, site notice, with no developer needed"],

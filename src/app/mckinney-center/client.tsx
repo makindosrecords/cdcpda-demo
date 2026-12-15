@@ -11,8 +11,8 @@ const floors = [
   { id: "5", label: "Floor 5", use: "Use to be confirmed with CDCPDA", rooms: [] },
   { id: "4", label: "Floor 4", use: "Use to be confirmed with CDCPDA", rooms: [] },
   { id: "3", label: "Floor 3", use: "Resident organizations, conference room", rooms: ["Conference Room", "Office Suites"] },
-  { id: "2", label: "Floor 2", use: "Training classroom and computer lab", rooms: ["Training Classroom", "Computer Lab"] },
-  { id: "1", label: "Floor 1", use: "Main entrance, Community Hall, resident organizations", rooms: ["Community Hall", "Heritage Room", "Office Suites"] },
+  { id: "2", label: "Floor 2", use: "Workforce classroom and digital skills lab", rooms: ["Workforce Classroom", "Digital Skills Lab"] },
+  { id: "1", label: "Floor 1", use: "Main entrance, Jackson Street Hall, resident organizations", rooms: ["Jackson Street Hall", "Heritage Room", "Office Suites"] },
 ];
 
 export function FloorGuide() {
@@ -102,7 +102,7 @@ export function TourRequest() {
   if (ref)
     return (
       <Success title="Tour request received" refNo={ref} onReset={() => setRef(null)}>
-        <p>Our facilities team will email you within two business days to confirm a time.</p>
+        <p>Our facilities team will email you to confirm a time.</p>
       </Success>
     );
 

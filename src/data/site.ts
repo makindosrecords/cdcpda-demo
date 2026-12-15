@@ -39,7 +39,7 @@ export const site = {
   mission:
     "The CDCPDA is dedicated to driving economic empowerment for African American, other minority, and historically underserved communities in Seattle’s Central District, through pathways to employment, career advancement, education and training, and entrepreneurship.",
   vision:
-    "A vibrant neighborhood where families and businesses put down deep roots and grow with pride.",
+    "We envision a Central District where African American, diverse ethnic minority, and historically underserved communities thrive and flourish: a vibrant neighborhood where families and businesses put down deep roots and grow with pride.",
   principles: [
     {
       n: "01",

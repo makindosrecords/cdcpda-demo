@@ -23,7 +23,7 @@ const doors = [
     alt: "Community elders gathered in a wood-paneled room at The McKinney Center",
     tag: "Spaces",
     title: "Rent space",
-    body: "Rooms for 8 to 180 people, with capacities and rates listed and an inquiry form that takes two minutes.",
+    body: "Rooms for 8 to 220 people, with capacities and rates listed and an inquiry form that takes two minutes.",
     cta: "Find a room",
     href: "/rent-space/",
   },
@@ -166,7 +166,7 @@ export default function Home() {
             23rd &amp; Jackson · Founded 1966
           </p>
           <blockquote className="font-display text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.12] text-white">
-            “We were able to, for 20 years, train people, and build a facility at{" "}
+            “We were able to, for 20 years, train people and build a facility at{" "}
             <span className="italic text-[var(--color-gold)]">23rd and Jackson.</span>”
           </blockquote>
           <p className="mt-6 text-sm md:text-base text-white/75">
@@ -329,18 +329,18 @@ export default function Home() {
           <div className="px-6 py-16 sm:px-10 md:px-16 lg:py-20 lg:pl-[max(2.5rem,calc((100vw-1240px)/2+1.25rem))] lg:pr-14 flex flex-col justify-center">
             <p className="eyebrow mb-4">Monthly giving</p>
             <h2 id="give-title" className="display-lg">
-              Keep The McKinney Center{" "}
-              <span className="italic text-[var(--color-gold)]">in community hands.</span>
+              It started in a church basement in 1966.{" "}
+              <span className="italic text-[var(--color-gold)]">Help fund the next hundred years.</span>
             </h2>
             <p className="lede mt-5 max-w-xl">
-              Monthly gifts are the steadiest support a public authority can have. They fund programs, preservation and the
-              centennial archive.
+              Neighbors have carried the work at 23rd and Jackson for sixty years. A monthly gift is the steadiest way to keep it
+              going: programs, preservation and the centennial archive.
             </p>
             <ul className="mt-8 grid gap-3 max-w-xl">
               {[
-                ["$25 a month", "helps open the building for a community event"],
-                ["$50 a month", "supports a seat in a workforce training cohort"],
-                ["$100 a month", "helps preserve a historic room"],
+                ["$20 a month", "opens a room, free, for a neighborhood group’s meeting"],
+                ["$45 a month", "keeps a learner at a workstation in the Digital Skills Lab"],
+                ["$120 a month", "records and transcribes an elder’s story for the centennial archive"],
               ].map(([a, b]) => (
                 <li key={a} className="flex gap-3 items-baseline border-b border-white/15 pb-3">
                   <span className="font-display text-2xl text-[var(--color-gold)] w-36 shrink-0">{a}</span>
@@ -376,8 +376,8 @@ export default function Home() {
                 <span className="italic text-[var(--color-gold-ink)]">South Jackson.</span>
               </h2>
               <p className="mt-3 text-[var(--color-ink-2)]">
-                Main entrance at <strong>2120 S Jackson St</strong>, dedicated visitor parking at{" "}
-                <strong>2100 S Main St</strong>, and King County Metro Routes 4, 8, 14 and 48 steps from the lobby.
+                Main entrance at <strong>2120 S Jackson St</strong>. Parking is at <strong>2100 S Main St</strong>, one block
+                north. Anyone can request a tour of the building.
               </p>
             </div>
             <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">

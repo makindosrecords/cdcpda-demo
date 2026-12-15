@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Rent Space" };
 const faqs = [
   ["Who can rent?", "Nonprofits, small businesses, community groups, families and individuals. Resident organizations book shared rooms through the same form."],
   ["Is there a nonprofit rate?", "Yes. Registered nonprofits and community groups pay the nonprofit rate on every bookable room. Tick the box on the form."],
-  ["How far ahead should I book?", "Two weeks for meetings and classes, and six weeks or more for large events in the Community Hall."],
+  ["How far ahead should I book?", "Two weeks for meetings and classes, and six weeks or more for large events in Jackson Street Hall."],
   ["Is there parking?", "Visitor parking is at 2100 S Main St, behind the building. Tell us if your guests need accessible parking."],
   ["Is a deposit required?", "Larger events need a refundable deposit, confirmed with your rental agreement. Staff explain the terms before you sign anything."],
 ];
@@ -19,7 +19,7 @@ export default function RentSpace() {
     <>
       <PageHeader
         eyebrow="The McKinney Center · Rent Space"
-        title="Rooms for 8 to 180 people, in the heart of the Central District."
+        title="Rooms for 8 to 220 people, in the heart of the Central District."
         crumbs={[{ label: "The McKinney Center", href: "/mckinney-center/" }]}
         intro={
           <p>

@@ -20,7 +20,7 @@ export function RentExperience() {
   const { rooms, submit, track } = useStore();
   const [size, setSize] = useState<string>("any");
   const [use, setUse] = useState<string>("All");
-  const [roomId, setRoomId] = useState<string>("community-hall");
+  const [roomId, setRoomId] = useState<string>("jackson-street-hall");
   const [duration, setDuration] = useState<"hours" | "day">("hours");
   const [hours, setHours] = useState(3);
   const [nonprofit, setNonprofit] = useState(true);

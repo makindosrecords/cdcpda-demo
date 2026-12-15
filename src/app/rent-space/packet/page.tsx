@@ -76,7 +76,7 @@ export default function Packet() {
             <h2 className="text-2xl mb-3">How booking works</h2>
             <ol className="list-decimal pl-5 grid gap-1.5">
               <li>Send an inquiry online or by email.</li>
-              <li>Staff confirm availability within two business days.</li>
+              <li>Staff confirm availability and send a quote.</li>
               <li>You receive a quote and rental agreement.</li>
               <li>Sign, pay any deposit, and you’re booked.</li>
             </ol>

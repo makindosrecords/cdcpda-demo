@@ -5,7 +5,7 @@ import { X, ChevronLeft, ChevronRight } from "lucide-react";
 
 const photos = [
   { src: "/img/stairwell-group", alt: "Dozens of community members posed together on the main staircase", album: "Community" },
-  { src: "/img/blh-group", alt: "Members and friends of Black Legacy Homeowners gathered on the stairs", album: "Tenants" },
+  { src: "/img/blh-group", alt: "Community members and partners gathered on the main stairs", album: "Tenants" },
   { src: "/img/boardroom-elders", alt: "Community elders in suits in a wood-paneled room with chandeliers", album: "History" },
   { src: "/img/classroom-group", alt: "A training cohort standing together in a classroom", album: "Programs" },
   { src: "/img/community-portrait", alt: "Four women smiling together at a McKinney Center event", album: "Community" },

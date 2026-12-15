@@ -13,16 +13,16 @@ const funds = [
 ] as const;
 
 const impact: Record<number, string> = {
-  25: "helps open the building for a community event",
-  50: "supports a seat in a workforce training cohort",
-  100: "helps preserve a historic room",
-  250: "underwrites an oral history recording",
+  20: "opens a room, free, for a neighborhood group’s meeting",
+  45: "keeps a learner at a workstation in the Digital Skills Lab",
+  120: "records and transcribes an elder’s story for the centennial archive",
+  250: "funds a month of upkeep on one floor of the 1974 building",
 };
 
 export function GiveBuilder() {
   const { track } = useStore();
   const [cadence, setCadence] = useState<"monthly" | "once">("monthly");
-  const [amount, setAmount] = useState<number>(50);
+  const [amount, setAmount] = useState<number>(45);
   const [other, setOther] = useState("");
   const [fund, setFund] = useState<string>("needed");
   const [honor, setHonor] = useState(false);
@@ -125,7 +125,7 @@ export function GiveBuilder() {
         <fieldset>
           <legend className="label mb-3">Amount</legend>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {[25, 50, 100, 250].map((a) => (
+            {[20, 45, 120, 250].map((a) => (
               <button
                 key={a}
                 type="button"

@@ -48,7 +48,7 @@ export function ContactForm() {
     return (
       <Success title="Message sent" refNo={ref} onReset={() => setRef(null)}>
         <p>
-          Routed to <strong>{routed}</strong>. You’ll hear back within two business days.
+          Routed to <strong>{routed}</strong>. A staff member will reply by email.
         </p>
       </Success>
     );

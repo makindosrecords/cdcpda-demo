@@ -17,7 +17,7 @@ export default function Meetings() {
           <p>
             The board of the Central District Community Preservation & Development Authority (CDCPDA) meets in public on the third
             Wednesday of each month, 6:00 to 8:00 PM, at The McKinney Center for Community & Economic Development. Agendas are posted
-            48 hours before each meeting, and minutes once approved.
+            at least 24 hours before each meeting, and minutes once approved.
           </p>
         }
       >

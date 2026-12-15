@@ -20,7 +20,7 @@ const board = (id: string, month: string, date: string): EventItem => ({
   venue: "The McKinney Center for Community & Economic Development",
   category: "Public Board Meeting",
   summary:
-    "Open to the public. The agenda is posted 48 hours before the meeting. Public comment is taken at the start of the meeting.",
+    "Open to the public. The agenda is posted online at least 24 hours ahead, as the Open Public Meetings Act requires.",
   registration: "none",
 });
 

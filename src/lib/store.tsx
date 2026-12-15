@@ -102,7 +102,7 @@ const initial: State = {
   notice: { on: false, text: "The McKinney Center is closed Thursday for the holiday. The board meeting is still on for Wednesday at 6 PM." },
 };
 
-const KEY = "cdcpda-concept-v2";
+const KEY = "cdcpda-concept-v3";
 
 type Ctx = State & {
   ready: boolean;

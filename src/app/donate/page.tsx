@@ -42,7 +42,7 @@ export default function Donate() {
             <h1 className="display-lg">Give to the Central District’s own building.</h1>
             <p className="lede mt-3">
               Gifts to the Central District Community Preservation & Development Authority (CDCPDA) keep The McKinney Center for Community &
-              Economic Development open, preserved and in community hands. Choose an amount and a cause below—we show you exactly where
+              Economic Development open, preserved and serving the neighborhood that built it. Choose an amount and a cause below—we show you exactly where
               you’ll complete your gift before you leave our site.
             </p>
           </div>
@@ -64,7 +64,7 @@ export default function Donate() {
               ],
               [
                 "/img/blh-group",
-                "Members of a resident organization gathered on the stairs",
+                "Community members gathered on the main stairs",
                 "Homes that stay in the family",
                 "Rent-stable space for resident organizations like Black Legacy Homeowners, helping families protect and pass down generational equity.",
               ],

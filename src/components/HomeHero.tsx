@@ -10,8 +10,8 @@ const FRAMES = [
     src: "/img/blh-group-1600.webp",
     srcSet: "/img/blh-group-800.webp 800w, /img/blh-group-1600.webp 1600w",
     pos: "object-[50%_22%]",
-    caption: "Black Legacy Homeowners & neighbors on the main stairs",
-    alt: "Central District community members and Black Legacy Homeowners gathered smiling on the main stairs inside The McKinney Center for Community & Economic Development",
+    caption: "Neighbors and partners on the main stairs",
+    alt: "Central District community members and partners gathered smiling on the main stairs inside The McKinney Center for Community & Economic Development",
   },
   {
     src: "/img/aerial-trees-1600.webp",
@@ -98,18 +98,18 @@ export function HomeHero() {
               className="mt-3 text-[clamp(2.2rem,4.1vw,3.65rem)] leading-[1.04] text-white"
             >
               Six stories on Jackson Street,{" "}
-              <span className="italic text-[var(--color-gold)]">owned by the Central District.</span>
+              <span className="italic text-[var(--color-gold)]">open to the Central District.</span>
             </h1>
             <p className="mt-5 text-[1.04rem] md:text-[1.12rem] leading-relaxed text-white/88 max-w-[52ch]">
               The Central District Community Preservation & Development Authority (CDCPDA) owns and stewards The McKinney Center for Community &
               Economic Development.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
-              <Link href="/rent-space/" className="btn btn-gold">
-                Rent space in the building <ArrowRight size={18} aria-hidden="true" />
+              <Link href="/mckinney-center/#tour" className="btn btn-gold">
+                Book a building tour <ArrowRight size={18} aria-hidden="true" />
               </Link>
-              <Link href="/donate/" className="link inline-flex items-center gap-1.5 text-[0.98rem]">
-                Give monthly <ArrowRight size={16} aria-hidden="true" />
+              <Link href="/rent-space/" className="link inline-flex items-center gap-1.5 text-[0.98rem]">
+                Find a room to rent <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
           </div>
