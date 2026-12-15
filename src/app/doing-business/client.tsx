@@ -21,7 +21,8 @@ export function Solicitations() {
               <div className="flex flex-wrap gap-2">
                 <span className="chip chip-green">Open</span>
                 <span className="chip chip-gold">
-                  <CalendarClock size={14} aria-hidden="true" /> Closes {d <= 1 ? "today" : `in ${d} days`}
+                  <CalendarClock size={14} aria-hidden="true" />
+                  <span>{`Closes ${d <= 1 ? "today" : `in ${d} days`}`}</span>
                 </span>
               </div>
               <h3 className="display-md">{s.title}</h3>

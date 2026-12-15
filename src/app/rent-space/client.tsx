@@ -36,9 +36,9 @@ export function RentExperience() {
       const cap = capOf(r);
       const fitsSize =
         size === "any" ||
-        (size === "8" && cap >= 1) ||
-        (size === "30" && cap >= 9) ||
-        (size === "60" && cap >= 31) ||
+        (size === "8" && cap <= 12) ||
+        (size === "30" && cap >= 9 && cap <= 35) ||
+        (size === "60" && cap >= 31 && cap <= 60) ||
         (size === "180" && cap >= 61);
       return fitsSize && (use === "All" || r.uses.includes(use as Room["uses"][number]));
     });
@@ -104,7 +104,7 @@ export function RentExperience() {
 
   return (
     <>
-      <section id="rooms" className="wrap py-20" aria-labelledby="rooms-title">
+      <section id="rooms" className="wrap py-10 md:py-12" aria-labelledby="rooms-title">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-8">
           <div>
             <p className="eyebrow mb-3">Find a room</p>

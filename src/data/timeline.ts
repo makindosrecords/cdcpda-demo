@@ -102,7 +102,7 @@ export const timeline: TimelineEntry[] = [
 
 export const mckinneyQuotes = [
   {
-    text: "We were able to, for 20 years, train people, and build a facility at 22nd and Jackson.",
+    text: "We were able to, for 20 years, train people, and build a facility at 23rd and Jackson.",
     source: LW,
   },
   {

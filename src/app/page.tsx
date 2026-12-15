@@ -44,14 +44,14 @@ export default function Home() {
       <HomeHero />
 
       {/* DOORS */}
-      <section aria-labelledby="doors-title" data-tour="doors" className="relative mt-16 md:mt-20">
+      <section aria-labelledby="doors-title" data-tour="doors" className="relative mt-10 md:mt-12">
         <div className="wrap">
           <h2 id="doors-title" className="sr-only">
             What brings you here
           </h2>
           <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {doors.map(({ icon: Icon, ...d }, i) => (
-              <li key={d.title} className="reveal" style={{ animationDelay: `${120 + i * 70}ms` }}>
+            {doors.map(({ icon: Icon, ...d }) => (
+              <li key={d.title}>
                 <Link
                   href={d.href}
                   className="group card h-full p-6 flex flex-col gap-3 transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-22px_rgba(20,32,26,0.55)]"
@@ -114,7 +114,11 @@ export default function Home() {
             <blockquote className="mt-8 border-l-4 border-[var(--color-gold)] pl-6">
               <p className="font-display text-2xl md:text-3xl leading-snug italic">“{mckinneyQuotes[1].text}”</p>
               <footer className="mt-3 text-sm text-white/70">
-                Rev. Dr. Samuel B. McKinney{mckinneyQuotes[1].context ? `, ${mckinneyQuotes[1].context.toLowerCase()}` : ""}, quoted in {LW}
+                Rev. Dr. Samuel B. McKinney
+                {mckinneyQuotes[1].context
+                  ? `, ${mckinneyQuotes[1].context.charAt(0).toLowerCase() + mckinneyQuotes[1].context.slice(1)}`
+                  : ""}
+                , quoted in {LW}
               </footer>
             </blockquote>
             <ol className="mt-10 grid grid-cols-3 gap-px bg-white/15 rounded-xl overflow-hidden text-center" aria-label="Key years">
@@ -211,7 +215,7 @@ export default function Home() {
             id="ev-title"
             eyebrow="Coming up"
             title="Events and public meetings"
-            lede="This calendar sorts itself: past events move to the archive, so nothing stale is ever shown as upcoming."
+            lede="Centennial gatherings, community programs and monthly public board meetings at The McKinney Center."
             action={{ label: "Full calendar", href: "/events/" }}
           />
           <HomeEvents />
@@ -285,9 +289,6 @@ export default function Home() {
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-sm text-[var(--color-ink-3)]">
-          In the live site this row is a social feed that updates itself from CDCPDA’s accounts.
-        </p>
       </section>
     </>
   );

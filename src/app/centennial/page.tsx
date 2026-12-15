@@ -14,8 +14,8 @@ export default function Centennial() {
     <>
       <section className="on-dark bg-[var(--color-forest)] text-[var(--color-paper)] overflow-hidden">
         <div className="wrap pt-10 pb-20 md:pb-28 grid gap-12 lg:grid-cols-[1.2fr_0.8fr] items-center">
-          <div className="reveal">
-            <nav aria-label="Breadcrumb" className="mb-10 text-sm text-white/70">
+          <div>
+            <nav aria-label="Breadcrumb" className="mb-6 text-sm text-white/70">
               <Link href="/" className="hover:underline">
                 Home
               </Link>{" "}
@@ -42,7 +42,7 @@ export default function Centennial() {
               </Link>
             </div>
           </div>
-          <figure className="reveal [animation-delay:150ms]">
+          <figure>
             <Photo src="/img/centennial-poster" alt="“We’re not in Heaven yet”: a portrait of Rev. Dr. Samuel B. McKinney in later life on a mosaic of archival photographs" priority className="w-full max-w-md mx-auto rounded-2xl shadow-2xl rotate-[1.5deg]" />
             <figcaption className="text-sm text-white/65 mt-4 text-center">Cover of “We’re Not in Heaven Yet”, Legacy Washington, 2016.</figcaption>
           </figure>
@@ -96,7 +96,8 @@ export default function Centennial() {
           <figure key={q.text} className="card p-8 md:p-10">
             <blockquote className="font-display text-3xl leading-snug">“{q.text}”</blockquote>
             <figcaption className="mt-5 text-sm text-[var(--color-ink-3)]">
-              Rev. Dr. Samuel B. McKinney{q.context ? `, ${q.context.toLowerCase()}` : ""}. {LW}.
+              Rev. Dr. Samuel B. McKinney
+              {q.context ? `, ${q.context.charAt(0).toLowerCase() + q.context.slice(1)}` : ""}. {LW}.
             </figcaption>
           </figure>
         ))}
