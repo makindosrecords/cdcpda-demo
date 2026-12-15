@@ -40,7 +40,7 @@ export function OpenRfp() {
         {`Open RFP · closes ${d <= 0 ? "today" : d === 1 ? "tomorrow" : `in ${d} days`}`}
       </p>
       <p className="font-display text-2xl leading-tight">{s.title}</p>
-      <p className="text-[var(--color-ink-2)]">Proposals due {fmtDate(s.due.slice(0, 10))}.</p>
+      <p className="text-[var(--color-ink-2)]">{`Proposals due ${fmtDate(s.due.slice(0, 10))}.`}</p>
       <Link href="/doing-business/#rfps" className="link text-sm mt-1">
         View solicitation
       </Link>

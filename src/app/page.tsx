@@ -171,7 +171,7 @@ export default function Home() {
             <span className="italic text-[var(--color-gold)]">23rd and Jackson.</span>”
           </blockquote>
           <p className="mt-6 text-sm md:text-base text-white/75">
-            — Rev. Dr. Samuel Berry McKinney, co-founder of Seattle OIC, quoted in {LW}
+            {`— Rev. Dr. Samuel Berry McKinney, co-founder of Seattle OIC, quoted in ${LW}`}
           </p>
         </div>
       </section>
@@ -218,8 +218,7 @@ export default function Home() {
               <span className="italic text-[var(--color-gold-ink)]">and gathering space.</span>
             </h2>
             <p className="lede mt-5">
-              Used for vocational training since {site.facts.trainingSince}, the building now houses training, business incubation,
-              community programs and resident nonprofits, with rooms anyone can book.
+              {`Used for vocational training since ${site.facts.trainingSince}, the building now houses training, business incubation, community programs and resident nonprofits, with rooms anyone can book.`}
             </p>
             <dl className="mt-10 grid grid-cols-[1.5fr_0.65fr_0.85fr] gap-4 sm:gap-6 border-t border-[var(--color-rule)] pt-8">
               <div>
@@ -256,15 +255,19 @@ export default function Home() {
       {/* CENTENNIAL */}
       <section aria-labelledby="cent-title" className="on-dark bg-[var(--color-forest)] text-[var(--color-paper)] overflow-hidden">
         <div className="wrap py-20 md:py-28 grid gap-14 lg:grid-cols-[0.9fr_1.1fr] items-center">
-          <figure className="relative max-w-md">
-            <div className="absolute -inset-3 border border-[var(--color-gold)]/50 rounded-[26px] translate-x-4 translate-y-4" aria-hidden="true" />
-            <Photo
-              src="/img/rev-mckinney"
-              alt="Archival portrait of the Rev. Dr. Samuel Berry McKinney in a suit and glasses"
-              archival
-              className="relative w-full aspect-square object-cover rounded-[22px]"
-            />
-            <figcaption className="mt-6 text-sm text-white/70">The Rev. Dr. Samuel Berry McKinney, pastor of Mount Zion Baptist Church from 1958.</figcaption>
+          <figure className="max-w-md">
+            <div className="relative">
+              <div className="absolute inset-0 border border-[var(--color-gold)]/50 rounded-[24px] translate-x-3 translate-y-3" aria-hidden="true" />
+              <Photo
+                src="/img/rev-mckinney"
+                alt="Archival portrait of the Rev. Dr. Samuel Berry McKinney in a suit and glasses"
+                archival
+                className="relative w-full aspect-square object-cover rounded-[22px]"
+              />
+            </div>
+            <figcaption className="mt-7 text-sm text-white/75 leading-relaxed">
+              The Rev. Dr. Samuel Berry McKinney, pastor of Mount Zion Baptist Church from 1958.
+            </figcaption>
           </figure>
           <div>
             <p className="eyebrow mb-4">The McKinney Centennial · 1926 to 2026</p>
@@ -275,11 +278,11 @@ export default function Home() {
             <blockquote className="mt-8 border-l-4 border-[var(--color-gold)] pl-6">
               <p className="font-display text-2xl md:text-3xl leading-snug italic">“{mckinneyQuotes[1].text}”</p>
               <footer className="mt-3 text-sm text-white/70">
-                Rev. Dr. Samuel B. McKinney
-                {mckinneyQuotes[1].context
-                  ? `, ${mckinneyQuotes[1].context.charAt(0).toLowerCase() + mckinneyQuotes[1].context.slice(1)}`
-                  : ""}
-                , quoted in {LW}
+                {`Rev. Dr. Samuel B. McKinney${
+                  mckinneyQuotes[1].context
+                    ? `, ${mckinneyQuotes[1].context.charAt(0).toLowerCase() + mckinneyQuotes[1].context.slice(1)}`
+                    : ""
+                }, quoted in ${LW}`}
               </footer>
             </blockquote>
             <ol className="mt-10 grid grid-cols-3 gap-px bg-white/15 rounded-xl overflow-hidden text-center" aria-label="Key years">
