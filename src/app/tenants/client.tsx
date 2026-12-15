@@ -116,7 +116,7 @@ export function TenantBrowser() {
         <div className="card p-8 grid gap-3">
           <p className="eyebrow">Current tenants</p>
           <h2 className="display-md">Keep your listing current</h2>
-          <p className="text-[var(--color-ink-2)]">Send a new description, logo or website. Staff approve changes in the CMS before they go live.</p>
+          <p className="text-[var(--color-ink-2)]">Send a new description, logo or website and our team will update your public directory listing.</p>
           <Link href="/contact/?topic=Tenant%20listing%20update#form" className="btn btn-ghost justify-self-start mt-2">
             Update my listing
           </Link>

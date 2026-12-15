@@ -17,7 +17,7 @@ export default function Media() {
         intro={
           <p>
             Images and video from the Central District Community Preservation & Development Authority (CDCPDA) and The McKinney Center
-            for Community & Economic Development. Staff add albums in the CMS, and every image carries a description for screen readers.
+            for Community & Economic Development.
           </p>
         }
       />
@@ -27,8 +27,8 @@ export default function Media() {
 
       <section className="on-dark bg-[var(--color-forest)] text-[var(--color-paper)] py-20" aria-labelledby="video">
         <div className="wrap grid gap-10 lg:grid-cols-[1.3fr_1fr] items-center">
-          <a href={site.social[3].url} rel="noopener" className="group relative block rounded-2xl overflow-hidden">
-            <Photo src="/img/aerial-skyline" alt="Aerial footage of the Central District and the McKinney Center" className="w-full aspect-video object-cover" />
+          <a href={site.social[3].url} target="_blank" rel="noopener noreferrer" className="group relative block rounded-2xl overflow-hidden">
+            <Photo src="/img/aerial-trees" alt="Aerial view of The McKinney Center rising above mature trees in the Central District" className="w-full aspect-video object-cover" />
             <span className="absolute inset-0 grid place-items-center bg-black/35 group-hover:bg-black/25 transition-colors">
               <span className="w-20 h-20 rounded-full bg-[var(--color-gold)] text-[var(--color-ink)] grid place-items-center">
                 <Youtube size={34} aria-hidden="true" />
@@ -42,8 +42,8 @@ export default function Media() {
               SOIC, SVI and the building that carries their legacy
             </h2>
             <p className="lede mt-4">
-              Converge Media’s video honors what the facility means to alumni and the neighborhood. In the live site it plays here, with
-              captions.
+              Converge Media’s video honors what the facility means to alumni and the neighborhood. Watch on the CDCPDA YouTube channel
+              with closed captions.
             </p>
           </div>
         </div>

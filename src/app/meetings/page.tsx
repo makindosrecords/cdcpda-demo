@@ -54,7 +54,7 @@ export default function Meetings() {
           <h2 id="arc" className="display-lg mb-3">
             Search the records archive
           </h2>
-          <p className="lede mb-8 max-w-2xl">Agendas, minutes, bylaws, policies and solicitations. Staff add new documents in the CMS, with no developer needed.</p>
+          <p className="lede mb-8 max-w-2xl">Agendas, minutes, bylaws, policies and solicitations from the CDCPDA public record.</p>
           <RecordsArchive />
         </div>
       </section>

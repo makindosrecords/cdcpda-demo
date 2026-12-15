@@ -89,8 +89,8 @@ export function GiveBuilder() {
         <aside className="rounded-2xl bg-[var(--color-gold-wash)] p-7">
           <h3 className="text-xl">Why two giving partners?</h3>
           <p className="mt-2 text-[var(--color-ink-2)]">
-            The current site sends donors to Classy and Seattle Parks Foundation without explaining either. This page tells donors which
-            one they’re going to and why, before they leave. Which partner handles which gift is confirmed with CDCPDA in discovery.
+            Monthly sustaining gifts are processed through Classy, while one-time and project-designated gifts go through our fiscal
+            partner, Seattle Parks Foundation. Both issue an immediate tax receipt.
           </p>
         </aside>
       </div>

@@ -33,9 +33,9 @@ const doors = [
     alt: "The McKinney Center for Community & Economic Development in the Central District",
     tag: "Public Authority",
     title: "Find public records",
-    body: "Agendas, minutes, bylaws and open RFPs in one searchable place, plus public records requests.",
-    cta: "Search the record",
-    href: "/meetings/#archive",
+    body: "Submit a public records request under RCW 42.56, browse open RFPs, or search board agendas and minutes.",
+    cta: "Public records & RFPs",
+    href: "/doing-business/#records",
   },
   {
     photo: "/img/interview",
@@ -160,7 +160,7 @@ export default function Home() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#053324]/92 via-[#084d36]/84 to-[#053324]/88"
+          className="absolute inset-0 bg-gradient-to-r from-[var(--color-forest-deep)]/92 via-[var(--color-forest)]/84 to-[var(--color-forest-deep)]/88"
         />
         <div className="wrap relative z-10 max-w-4xl">
           <p className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-gold)] mb-5">
@@ -186,13 +186,13 @@ export default function Home() {
               className="col-span-4 row-span-4 w-full h-full object-cover rounded-2xl"
             />
             <Photo
-              src="/img/aerial-close"
-              alt="Aerial view of The McKinney Center and the Central District"
+              src="/img/aerial-skyline"
+              alt="Aerial view of the Central District and The McKinney Center looking toward downtown Seattle"
               className="col-span-2 row-span-3 w-full h-full object-cover rounded-2xl"
             />
             <Photo
-              src="/img/classroom-group"
-              alt="Young adults in a classroom at The McKinney Center"
+              src="/img/stair-team"
+              alt="CDCPDA leaders and partners standing together on the staircase at The McKinney Center"
               className="col-span-2 row-span-3 w-full h-full object-cover rounded-2xl"
             />
             <div className="col-span-4 row-span-2 rounded-2xl bg-[var(--color-gold-wash)] p-5 flex items-center gap-4 border border-[var(--color-gold)]/40">
@@ -414,9 +414,9 @@ export default function Home() {
         <ul className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
             ["/img/selfie-team", "Staff and partners smiling together at a McKinney Center event", "Instagram", site.social[1].url],
-            ["/img/gala", "Guests gathered at a CDCPDA community gala", "Facebook", site.social[0].url],
-            ["/img/interview", "A recorded conversation in front of a wall of historic photographs", "YouTube", site.social[3].url],
-            ["/img/community-outdoor", "CDCPDA team members at an outdoor community fair", "LinkedIn", site.social[2].url],
+            ["/img/team-selfie2", "CDCPDA staff and community members smiling together at The McKinney Center", "Facebook", site.social[0].url],
+            ["/img/lounge-group", "Community members in conversation inside a McKinney Center lounge", "YouTube", site.social[3].url],
+            ["/img/outreach-table", "CDCPDA team members welcoming neighbors at a community resource table", "LinkedIn", site.social[2].url],
           ].map(([src, alt, net, url]) => (
             <li key={src}>
               <a href={url} target="_blank" rel="noopener noreferrer" className="group block">

@@ -64,14 +64,13 @@ export function SiteFooter() {
           <div className="grid gap-4 content-start">
             <Logo tone="paper" className="h-10 w-[150px]" />
             <p className="text-sm text-white/75 max-w-xs">
-              The {ORG_FIRST} is a state-chartered public authority that owns and stewards The McKinney Center for Community &
-              Economic Development.
+              {`The ${ORG_FIRST} is a state-chartered public authority that owns and stewards The McKinney Center for Community & Economic Development.`}
             </p>
             <ul className="grid gap-2 text-sm">
               <li className="flex gap-2">
                 <MapPin size={18} aria-hidden="true" className="shrink-0 text-[var(--color-gold)]" />
                 <a href={site.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                  {site.address}, {site.cityState}
+                  {`${site.address}, ${site.cityState}`}
                 </a>
               </li>
               <li className="flex gap-2">

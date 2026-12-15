@@ -18,6 +18,7 @@
   --color-ink-2: #384942;
   --color-ink-3: #57665f;
 
+  --color-forest-deep: #053324;
   --color-forest: #084d36;
   --color-forest-2: #0b5e42;
   --color-forest-3: #0e6e4e;
@@ -26,8 +27,10 @@
   --color-green-wash: #dff4ea;
 
   --color-gold: #f2b95e; /* bright heritage amber-gold for high contrast on deep emerald */
+  --color-gold-hover: #f5c676;
   --color-gold-ink: #7d4a08; /* AA text on light surfaces */
   --color-gold-wash: #f9ead0;
+  --color-card: #fffdf8;
 
   --color-clay: #a63e22;
   --color-clay-wash: #f5dccf;
@@ -59,7 +62,6 @@
     font-weight: 500;
     line-height: 1.08;
     letter-spacing: -0.005em;
-    word-spacing: 0.06em;
     font-optical-sizing: auto;
     text-wrap: balance;
   }
@@ -117,7 +119,7 @@
   .btn-primary { background: var(--color-forest); color: var(--color-paper); }
   .btn-primary:hover { background: var(--color-forest-3); }
   .btn-gold { background: var(--color-gold); color: var(--color-ink); }
-  .btn-gold:hover { background: #f4bd6f; }
+  .btn-gold:hover { background: var(--color-gold-hover); }
   .btn-green { background: var(--color-green-ink); color: #fff; }
   .btn-green:hover { background: var(--color-forest-3); }
   .btn-ghost { background: transparent; color: var(--color-ink); box-shadow: inset 0 0 0 1.5px var(--color-ink); }
@@ -134,7 +136,7 @@
   .on-dark .link { color: var(--color-gold); }
 
   .card {
-    background: #fffdf8;
+    background: var(--color-card);
     border: 1px solid var(--color-rule);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
@@ -167,7 +169,7 @@
   .hint { font-size: 0.86rem; color: var(--color-ink-3); }
   .input, .select, .textarea {
     width: 100%; min-height: 48px; padding: 0.7rem 0.9rem;
-    background: #fffdf8; color: var(--color-ink);
+    background: var(--color-card); color: var(--color-ink);
     border: 1.5px solid #b9ab8e; border-radius: 10px; font: inherit; font-size: 1rem;
     transition: border-color 0.15s, box-shadow 0.15s;
   }

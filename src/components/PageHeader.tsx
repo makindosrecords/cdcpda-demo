@@ -54,7 +54,7 @@ export function PageHeader({
           <h1 className="display-lg max-w-4xl text-white">{title}</h1>
           <div className="lede mt-3 max-w-2xl">{intro}</div>
           {children && (
-            <div className="mt-5 flex flex-wrap gap-3 [&_.btn-primary]:bg-[var(--color-gold)] [&_.btn-primary]:text-[var(--color-ink)] [&_.btn-primary:hover]:bg-[#f4bd6f]">
+            <div className="mt-5 flex flex-wrap gap-3 [&_.btn-primary]:bg-[var(--color-gold)] [&_.btn-primary]:text-[var(--color-ink)] [&_.btn-primary:hover]:bg-[var(--color-gold-hover)]">
               {children}
             </div>
           )}

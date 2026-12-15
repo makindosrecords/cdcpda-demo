@@ -112,7 +112,7 @@ export function RentExperience() {
               Rooms and rates
             </h2>
           </div>
-          <SampleTag>Sample rooms and rates · staff set real values in the CMS</SampleTag>
+          <SampleTag>Illustrative rooms and rates</SampleTag>
         </div>
 
         <div className="card p-5 md:p-6 grid md:grid-cols-2 gap-5 mb-8">

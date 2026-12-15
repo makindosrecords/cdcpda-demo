@@ -175,7 +175,7 @@ export default function About() {
           <div className="flex -space-x-3">
             {staff.slice(0, 5).map((p) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={p.name} src={p.photo} alt="" className="w-16 h-16 rounded-full object-cover border-4 border-[#fffdf8]" loading="lazy" />
+              <img key={p.name} src={p.photo} alt="" className="w-16 h-16 rounded-full object-cover border-4 border-[var(--color-card)]" loading="lazy" />
             ))}
           </div>
           <Link href="/about/staff-board/" className="btn btn-primary justify-self-start lg:col-span-2">

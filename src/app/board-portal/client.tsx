@@ -215,8 +215,8 @@ export function Portal() {
             <div className="card p-7 grid gap-3">
               <h2 className="text-2xl">Your access</h2>
               <p className="text-[var(--color-ink-2)] text-[0.96rem]">
-                Role: <strong>Board member</strong>. You can see packets, drafts and committee notes. Staff manage roles in the CMS, and access
-                ends automatically when a term ends.
+                Role: <strong>Board member</strong>. You have access to board packets, draft minutes and committee notes for your active
+                term.
               </p>
               <p className="text-sm text-[var(--color-ink-3)]">Last sign-in: today, with two-step verification.</p>
             </div>

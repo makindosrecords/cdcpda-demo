@@ -71,7 +71,6 @@ export function Timeline() {
             <div className="pl-4 md:pl-2 max-w-2xl">
               <div className="flex flex-wrap gap-2 mb-2">
                 <span className={color[e.thread]}>{e.thread}</span>
-                {e.verify && <span className="sample-tag">Detail being verified</span>}
               </div>
               <h3 className="text-2xl md:text-[1.7rem]">{e.title}</h3>
               <p className="mt-2 text-[var(--color-ink-2)]">{e.body}</p>

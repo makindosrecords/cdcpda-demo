@@ -32,6 +32,13 @@ export function fmtRange(start: string, end?: string) {
   return end ? `${fmtTime(start)} to ${fmtTime(end)}` : fmtTime(start);
 }
 
+export const AGENDA_LEAD_HOURS = 48;
+
+export function agendaPostDate(meetingIso: string) {
+  const post = new Date(toDate(meetingIso).getTime() - AGENDA_LEAD_HOURS * 3600_000);
+  return post.toLocaleDateString("en-US", { ...tz, month: "long", day: "numeric", year: "numeric" });
+}
+
 export function daysUntil(iso: string, now: number) {
   const targetDay = new Date(`${iso.slice(0, 10)}T00:00:00-08:00`).getTime();
   const nowStr = new Date(now).toLocaleDateString("en-CA", tz); // YYYY-MM-DD in Pacific time

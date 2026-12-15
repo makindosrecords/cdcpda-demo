@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, FileText, X, Printer } from "lucide-react";
 import { useStore } from "@/lib/store";
-import { useNow, toDate, fmtDate, fmtDay } from "@/lib/dates";
+import { useNow, toDate, fmtDate, fmtDay, agendaPostDate } from "@/lib/dates";
 import type { RecordDoc } from "@/data/records";
 import { SampleTag } from "@/components/ui";
 
@@ -33,7 +33,7 @@ export function MeetingSchedule() {
               ) : past ? (
                 <span className="chip">Minutes pending approval</span>
               ) : (
-                <span className="chip">Agenda posts {fmtDate(new Date(t - 48 * 3600_000).toISOString().slice(0, 10))}</span>
+                <span className="chip">{`Agenda posts ${agendaPostDate(m.start)}`}</span>
               )}
             </p>
           </li>
@@ -165,7 +165,7 @@ export function RecordsArchive() {
                 <X aria-hidden="true" />
               </button>
             </div>
-            {doc.sample && <SampleTag>Sample document text. Staff upload the real file in the CMS.</SampleTag>}
+            {doc.sample && <SampleTag>Sample document</SampleTag>}
             {doc.body ? (
               <div className="grid gap-2 border-t border-[var(--color-rule)] pt-5">
                 {doc.body.map((l) => (

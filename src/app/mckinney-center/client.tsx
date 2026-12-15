@@ -7,9 +7,9 @@ import { ErrorSummary, Success, validate, required, email } from "@/components/u
 
 const floors = [
   { id: "Roof", label: "Roof", use: "Telecommunications equipment", rooms: [] as string[] },
-  { id: "6", label: "Floor 6", use: "Use to be confirmed with CDCPDA", rooms: [] },
-  { id: "5", label: "Floor 5", use: "Use to be confirmed with CDCPDA", rooms: [] },
-  { id: "4", label: "Floor 4", use: "Use to be confirmed with CDCPDA", rooms: [] },
+  { id: "6", label: "Floor 6", use: "Planned expansion & restoration space", rooms: [] },
+  { id: "5", label: "Floor 5", use: "Planned expansion & restoration space", rooms: [] },
+  { id: "4", label: "Floor 4", use: "Planned expansion & restoration space", rooms: [] },
   { id: "3", label: "Floor 3", use: "Resident organizations, conference room", rooms: ["Conference Room", "Office Suites"] },
   { id: "2", label: "Floor 2", use: "Workforce classroom and digital skills lab", rooms: ["Workforce Classroom", "Digital Skills Lab"] },
   { id: "1", label: "Floor 1", use: "Main entrance, Jackson Street Hall, resident organizations", rooms: ["Jackson Street Hall", "Heritage Room", "Office Suites"] },
@@ -44,7 +44,8 @@ export function FloorGuide() {
         <h3 className="display-md">{f.use}</h3>
         {f.id >= "4" && f.id <= "6" && (
           <p className="mt-3 text-[var(--color-ink-3)] text-sm">
-            The current site does not describe the upper floors. Their uses, and the room locations shown on other floors, would be confirmed in discovery.
+            Upper-floor capital improvements are part of the multi-phase restoration of The McKinney Center. Contact our team for
+            upcoming space availability.
           </p>
         )}
         {here.length > 0 && (

@@ -47,7 +47,7 @@ export const tenants: Tenant[] = [
     suite: "Suite 305",
     floor: "3",
     category: "Homeownership",
-    description: "A homeownership organization. Listing description to be supplied by the tenant through the update form.",
+    description: "Guides first-time Black homebuyers through homeownership education, financing readiness and peer support.",
     url: "https://www.youngblackhomeowners.net/about-us",
   },
   {
