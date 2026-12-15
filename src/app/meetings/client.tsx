@@ -18,16 +18,15 @@ export function MeetingSchedule() {
       {meetings.map((m) => {
         const t = toDate(m.start).getTime();
         const past = t + 2 * 3600_000 < now;
-        const agendaOut = past || t - now < 48 * 3600_000;
         const agenda = records.find((r) => r.type === "Agenda" && r.date === m.start.slice(0, 10));
         return (
           <li id={m.id} key={m.id} className="scroll-mt-32 py-4 border-b border-[var(--color-rule)] grid sm:grid-cols-[1fr_auto] gap-2 items-center target:bg-[var(--color-gold-wash)] target:px-3 rounded">
             <div>
               <p className="font-semibold">{fmtDay(m.start)}</p>
-              <p className="text-sm text-[var(--color-ink-3)]">6:00 to 8:00 PM · McKinney Center</p>
+              <p className="text-sm text-[var(--color-ink-3)]">6:00 to 8:00 PM · The McKinney Center</p>
             </div>
             <p className="text-sm">
-              {agendaOut && agenda ? (
+              {agenda ? (
                 <a href={`#doc-${agenda.id}`} className="link">
                   Agenda posted
                 </a>

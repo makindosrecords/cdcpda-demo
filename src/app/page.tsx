@@ -35,7 +35,7 @@ const doors = [
     title: "Find public records",
     body: "Agendas, minutes, bylaws and open RFPs in one searchable place, plus public records requests.",
     cta: "Search the record",
-    href: "/doing-business/#records",
+    href: "/meetings/#archive",
   },
   {
     photo: "/img/interview",
@@ -67,7 +67,7 @@ export default function Home() {
           <div>
             <p className="eyebrow mb-3">A community-owned civic anchor</p>
             <h2 id="people-title" className="display-md">
-              Built for training, local leadership{" "}
+              {"Built for training, local leadership "}
               <span className="italic text-[var(--color-gold-ink)]">and belonging.</span>
             </h2>
             <p className="lede mt-4">
@@ -167,7 +167,7 @@ export default function Home() {
             23rd &amp; Jackson · Founded 1966
           </p>
           <blockquote className="font-display text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.12] text-white">
-            “We were able to, for 20 years, train people and build a facility at{" "}
+            {"“We were able to, for 20 years, train people, and build a facility at "}
             <span className="italic text-[var(--color-gold)]">23rd and Jackson.</span>”
           </blockquote>
           <p className="mt-6 text-sm md:text-base text-white/75">
@@ -214,7 +214,7 @@ export default function Home() {
           <div>
             <p className="eyebrow mb-4">The McKinney Center for Community & Economic Development</p>
             <h2 id="bldg-title" className="display-lg">
-              Six stories of classrooms, offices{" "}
+              {"Six stories of classrooms, offices "}
               <span className="italic text-[var(--color-gold-ink)]">and gathering space.</span>
             </h2>
             <p className="lede mt-5">
@@ -269,7 +269,7 @@ export default function Home() {
           <div>
             <p className="eyebrow mb-4">The McKinney Centennial · 1926 to 2026</p>
             <h2 id="cent-title" className="display-lg">
-              A hundred years since the man who turned a church basement{" "}
+              {"A hundred years since the man who turned a church basement "}
               <span className="italic text-[var(--color-gold)]">into a training center.</span>
             </h2>
             <blockquote className="mt-8 border-l-4 border-[var(--color-gold)] pl-6">
@@ -314,7 +314,8 @@ export default function Home() {
             eyebrow="Coming up"
             title={
               <>
-                Events and <span className="italic text-[var(--color-gold-ink)]">public meetings</span>
+                {"Events and "}
+                <span className="italic text-[var(--color-gold-ink)]">public meetings</span>
               </>
             }
             lede="Centennial gatherings, community programs and monthly public board meetings at The McKinney Center."
@@ -330,7 +331,7 @@ export default function Home() {
           <div className="px-6 py-16 sm:px-10 md:px-16 lg:py-20 lg:pl-[max(2.5rem,calc((100vw-1240px)/2+1.25rem))] lg:pr-14 flex flex-col justify-center">
             <p className="eyebrow mb-4">Monthly giving</p>
             <h2 id="give-title" className="display-lg">
-              It started in a church basement in 1966.{" "}
+              {"It started in a church basement in 1966. "}
               <span className="italic text-[var(--color-gold)]">Help fund the next hundred years.</span>
             </h2>
             <p className="lede mt-5 max-w-xl">
@@ -373,7 +374,7 @@ export default function Home() {
             <div>
               <p className="eyebrow mb-3">Visit the Central District</p>
               <h2 id="map-title" className="display-md">
-                Right at 22nd &amp;{" "}
+                {"Right at 22nd & "}
                 <span className="italic text-[var(--color-gold-ink)]">South Jackson.</span>
               </h2>
               <p className="mt-3 text-[var(--color-ink-2)]">
@@ -401,7 +402,8 @@ export default function Home() {
           eyebrow="From our channels"
           title={
             <>
-              Life at <span className="italic text-[var(--color-gold-ink)]">The McKinney Center</span>
+              {"Life at "}
+              <span className="italic text-[var(--color-gold-ink)]">The McKinney Center</span>
             </>
           }
           action={{ label: "Media & gallery", href: "/media/" }}

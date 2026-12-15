@@ -149,8 +149,25 @@ export function RentExperience() {
         <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {list.map((r) => (
             <li key={r.id} data-tour={`room-${r.id}`} className={`card overflow-hidden flex flex-col ${r.id === roomId ? "ring-2 ring-[var(--color-green-ink)]" : ""}`}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={r.photo} alt={r.photoAlt} loading="lazy" className="w-full aspect-[16/10] object-cover" />
+              {r.photo ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img src={r.photo} alt={r.photoAlt ?? r.name} loading="lazy" className="w-full aspect-[16/10] object-cover" />
+              ) : (
+                <div className="w-full aspect-[16/10] bg-[var(--color-forest)] text-[var(--color-paper)] p-6 flex flex-col justify-between relative overflow-hidden">
+                  <div className="flex items-center justify-between text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-gold)]">
+                    <span>{r.floor}</span>
+                    <span>2120 S Jackson St</span>
+                  </div>
+                  <div>
+                    <p className="font-display text-3xl text-white leading-tight">{r.name}</p>
+                    <p className="text-xs text-white/70 mt-1">
+                      {r.id === "office-suite"
+                        ? "Private suites for 2 to 8 · Room photography added with CDCPDA"
+                        : `Capacity: ${r.seated} seated${r.standing ? ` / ${r.standing} standing` : ""} · Room photography added with CDCPDA`}
+                    </p>
+                  </div>
+                </div>
+              )}
               <div className="p-6 grid gap-3 flex-1 content-start">
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-2xl">{r.name}</h3>

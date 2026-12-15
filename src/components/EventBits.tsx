@@ -83,10 +83,12 @@ export function EventRow({ e, past = false }: { e: EventItem; past?: boolean }) 
 }
 
 export function NextMeeting({ dark = false }: { dark?: boolean }) {
+  const { records } = useStore();
   const { upcoming, now } = useEventSplit();
   const m = upcoming.find((e) => e.category === "Public Board Meeting");
   if (!m) return null;
-  const agendaPosted = toDate(m.start).getTime() - now <= 72 * 3600_000;
+  const agendaDoc = records.find((r) => r.type === "Agenda" && r.date === m.start.slice(0, 10));
+  const agendaPosted = Boolean(agendaDoc);
   return (
     <div className="grid gap-1">
       <p className={`text-sm font-bold uppercase tracking-wider ${dark ? "text-[var(--color-gold)]" : "text-[var(--color-green-ink)]"}`}>
@@ -96,11 +98,11 @@ export function NextMeeting({ dark = false }: { dark?: boolean }) {
         {fmtDay(m.start)}
       </p>
       <p className={dark ? "text-white/80" : "text-[var(--color-ink-2)]"}>
-        6:00 to 8:00 PM at the McKinney Center · <span className="font-semibold">{relDays(m.start, now)}</span>
+        6:00 to 8:00 PM at The McKinney Center · <span className="font-semibold">{relDays(m.start, now)}</span>
       </p>
       <p className={`text-sm ${dark ? "text-white/70" : "text-[var(--color-ink-3)]"}`}>
-        {agendaPosted ? "Agenda posted. " : "Agenda posts 24 hours before. "}
-        <Link href={`/meetings/#${m.id}`} className="link">
+        {agendaPosted ? "Agenda posted. " : "Agenda posts 48 hours before. "}
+        <Link href={agendaDoc ? `/meetings/#doc-${agendaDoc.id}` : `/meetings/#${m.id}`} className="link">
           {agendaPosted ? "Read the agenda" : "Meeting details"}
         </Link>
       </p>

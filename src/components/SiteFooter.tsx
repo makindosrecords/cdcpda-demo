@@ -106,8 +106,7 @@ export function SiteFooter() {
 
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-t border-white/15 pt-8 text-sm text-white/70">
           <p>
-            © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Central District Community Preservation & Development Authority.
-            Built to WCAG 2.1 AA.
+            © 2026 Central District Community Preservation & Development Authority. Built to WCAG 2.1 AA.
           </p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Social media">
             {site.social.map((s) => (

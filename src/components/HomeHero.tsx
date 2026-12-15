@@ -97,7 +97,7 @@ export function HomeHero() {
               id="hero-title"
               className="mt-3 text-[clamp(2.2rem,4.1vw,3.65rem)] leading-[1.04] text-white"
             >
-              Six stories on Jackson Street,{" "}
+              {"Six stories on Jackson Street, "}
               <span className="italic text-[var(--color-gold)]">open to the Central District.</span>
             </h1>
             <p className="mt-5 text-[1.04rem] md:text-[1.12rem] leading-relaxed text-white/88 max-w-[52ch]">

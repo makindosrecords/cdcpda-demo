@@ -11,8 +11,8 @@ export type Room = {
   daily: number | null;
   nonprofitHourly: number | null;
   features: string[];
-  photo: string;
-  photoAlt: string;
+  photo?: string;
+  photoAlt?: string;
   blurb: string;
 };
 
@@ -28,8 +28,6 @@ export const rooms: Room[] = [
     daily: 875,
     nonprofitHourly: 90,
     features: ["Raised stage", "Round or theater seating for 150", "House sound and projection", "Step-free entrance"],
-    photo: "/img/stairwell-crowd-800.webp",
-    photoAlt: "A large crowd gathered on the main stairs of the McKinney Center",
     blurb: "The largest room in the building, for community meetings, celebrations, screenings and graduations.",
   },
   {
@@ -70,8 +68,6 @@ export const rooms: Room[] = [
     daily: 410,
     nonprofitHourly: 48,
     features: ["24 workstations", "Instructor station", "Printer access", "Wi-Fi"],
-    photo: "/img/lounge-group-800.webp",
-    photoAlt: "Community members gathered together in a building lounge",
     blurb: "Digital skills, testing and certification courses, with a workstation for every learner.",
   },
   {
@@ -84,8 +80,6 @@ export const rooms: Room[] = [
     daily: 200,
     nonprofitHourly: 22,
     features: ["Conference table", "Video calling", "Display screen"],
-    photo: "/img/interview-800.webp",
-    photoAlt: "Two women in conversation in armchairs in front of a wall of historic photographs",
     blurb: "For small meetings, interviews and recorded conversations.",
   },
   {
@@ -98,8 +92,6 @@ export const rooms: Room[] = [
     daily: null,
     nonprofitHourly: null,
     features: ["Private lockable suite", "Shared kitchen", "Building security", "Next to eight resident organizations"],
-    photo: "/img/stair-team-800.webp",
-    photoAlt: "McKinney Center staff and partners standing on the main staircase",
     blurb: "Monthly leases for nonprofits and small businesses that want a home in the Central District.",
   },
 ];
