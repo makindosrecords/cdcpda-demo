@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHead } from "@/components/ui";
 import { staff, support, board, initials } from "@/data/people";
@@ -36,7 +36,7 @@ export default function StaffBoard() {
             </li>
           ))}
           <li className="rounded-2xl border-2 border-dashed border-[var(--color-rule)] p-6 grid content-center gap-3 aspect-[4/5]">
-            <Mail className="text-[var(--color-green-ink)]" aria-hidden="true" />
+            <p className="eyebrow">Contact</p>
             <p className="font-display text-2xl leading-tight">Need to reach someone?</p>
             <Link href="/contact/" className="link">
               Use the contact form and we’ll route it.

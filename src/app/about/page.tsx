@@ -49,15 +49,14 @@ export default function About() {
 
       <section className="wrap pb-20" aria-labelledby="principles">
         <SectionHead id="principles" eyebrow="Guiding principles" title="How we work" />
-        <ol className="grid md:grid-cols-3 gap-px bg-[var(--color-rule)] border border-[var(--color-rule)] rounded-2xl overflow-hidden">
+        <ul className="grid md:grid-cols-3 gap-px bg-[var(--color-rule)] border border-[var(--color-rule)] rounded-2xl overflow-hidden">
           {site.principles.map((p) => (
-            <li key={p.n} className="bg-[var(--color-paper)] p-8 grid gap-3 content-start">
-              <span className="font-display text-5xl text-[var(--color-green-ink)]">{p.n}</span>
+            <li key={p.title} className="bg-[var(--color-paper)] p-8 grid gap-3 content-start border-t-4 border-t-[var(--color-forest)]">
               <h3 className="text-2xl">{p.title}</h3>
               <p className="text-[var(--color-ink-2)]">{p.body}</p>
             </li>
           ))}
-        </ol>
+        </ul>
       </section>
 
       <section className="bg-[var(--color-paper-2)] py-20" aria-labelledby="legacy">
@@ -94,11 +93,10 @@ export default function About() {
 
       <section className="wrap py-20" aria-labelledby="what">
         <SectionHead id="what" eyebrow="What we do" title="Five commitments from our charter" />
-        <ul className="grid md:grid-cols-2 lg:grid-cols-5 gap-4">
-          {site.purposes.map((p, i) => (
-            <li key={p} className="card p-6 grid gap-3 content-start">
-              <span className="font-display text-3xl text-[var(--color-gold-ink)]">{String(i + 1).padStart(2, "0")}</span>
-              <p className="font-semibold leading-snug">{p}</p>
+        <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6 border-t border-[var(--color-rule)] pt-8">
+          {site.purposes.map((p) => (
+            <li key={p} className="border-l-2 border-[var(--color-gold)] pl-5">
+              <p className="font-display text-xl leading-snug text-[var(--color-ink)]">{p}</p>
             </li>
           ))}
         </ul>
