@@ -43,8 +43,58 @@ export default function Home() {
     <>
       <HomeHero />
 
-      {/* DOORS */}
-      <section aria-labelledby="doors-title" data-tour="doors" className="relative mt-10 md:mt-12">
+      {/* BEAT 2 — PEOPLE */}
+      <section aria-labelledby="people-title" className="wrap pt-16 pb-10 md:pt-20 md:pb-12">
+        <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] items-center">
+          <div className="overflow-hidden rounded-[22px] shadow-[var(--shadow-card)]">
+            <Photo
+              src="/img/stairwell-group"
+              alt="Central District community members and resident partners gathered on the main stairs inside The McKinney Center for Community & Economic Development"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="w-full aspect-[16/10] object-cover"
+            />
+          </div>
+          <div>
+            <p className="eyebrow mb-3">A community-owned civic anchor</p>
+            <h2 id="people-title" className="display-md">
+              Built for training, local leadership and belonging.
+            </h2>
+            <p className="lede mt-4">
+              Since 1974, generations of Central District residents have walked these stairs for vocational training, small-business support
+              and neighborhood gatherings. Today, eight resident organizations call the building home.
+            </p>
+            <figure className="mt-6 flex gap-4 items-center border-t border-[var(--color-rule)] pt-5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/img/rev-mckinney-800.webp"
+                alt=""
+                width={52}
+                height={52}
+                className="archival w-13 h-13 rounded-full object-cover shrink-0 ring-2 ring-[var(--color-gold)]/60"
+              />
+              <div>
+                <blockquote className="font-display italic text-[1.15rem] md:text-[1.25rem] leading-snug text-[var(--color-ink)]">
+                  “{mckinneyQuotes[0].text}”
+                </blockquote>
+                <figcaption className="mt-1 text-xs text-[var(--color-ink-3)]">
+                  Rev. Dr. Samuel Berry McKinney, co-founder of SOIC (1966)
+                </figcaption>
+              </div>
+            </figure>
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+              <Link href="/about/staff-board/" className="link inline-flex items-center gap-1.5">
+                Meet our staff &amp; board <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+              <Link href="/tenants/" className="link inline-flex items-center gap-1.5">
+                Resident organizations <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* BEAT 3 — ACTION DOORS */}
+      <section aria-labelledby="doors-title" data-tour="doors" className="relative mt-6 md:mt-8">
         <div className="wrap">
           <h2 id="doors-title" className="sr-only">
             What brings you here
@@ -150,8 +200,8 @@ export default function Home() {
         <div className="grid gap-12 lg:grid-cols-2 items-center">
           <div className="grid grid-cols-6 grid-rows-6 gap-3 h-[460px] md:h-[540px]">
             <Photo
-              src="/img/stairwell-group"
-              alt="Dozens of community members posed together on the main stairs inside the McKinney Center"
+              src="/img/building-facade"
+              alt="The green and silver facade of The McKinney Center for Community & Economic Development on South Jackson Street"
               className="col-span-4 row-span-4 w-full h-full object-cover rounded-2xl"
             />
             <Photo
