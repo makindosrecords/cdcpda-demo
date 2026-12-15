@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FileSearch, Megaphone, Gavel, Scale, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHead } from "@/components/ui";
 import { Solicitations, RecordsRequest, VendorAlerts } from "./client";
@@ -22,23 +22,21 @@ export default function DoingBusiness() {
         }
       />
 
-      <nav aria-label="On this page" className="wrap -mt-8 relative z-10">
-        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <nav aria-label="On this page" className="border-b border-[var(--color-rule)] bg-[var(--color-paper-2)]/60">
+        <ul className="wrap flex flex-wrap items-center gap-x-8 gap-y-2 py-3.5 text-sm font-semibold">
           {[
-            [Megaphone, "Active RFPs", "#rfps"],
-            [FileSearch, "Public records", "#records"],
-            [Gavel, "Board materials", "/meetings/"],
-            [Scale, "For vendors", "#vendors"],
-          ].map(([Icon, t, h]) => {
-            const I = Icon as typeof Megaphone;
-            return (
-              <li key={t as string}>
-                <a href={h as string} className="card p-5 flex items-center gap-3 font-bold hover:bg-white">
-                  <I className="text-[var(--color-green-ink)]" aria-hidden="true" /> {t as string}
-                </a>
-              </li>
-            );
-          })}
+            ["Active RFPs", "#rfps"],
+            ["Public records", "#records"],
+            ["Board materials", "/meetings/"],
+            ["For vendors", "#vendors"],
+          ].map(([t, h]) => (
+            <li key={t}>
+              <a href={h} className="inline-flex items-center gap-1.5 text-[var(--color-ink)] hover:text-[var(--color-green-ink)] hover:underline underline-offset-4">
+                <span>{t}</span>
+                <ArrowRight size={14} aria-hidden="true" className="text-[var(--color-green-ink)]" />
+              </a>
+            </li>
+          ))}
         </ul>
       </nav>
 
@@ -67,21 +65,18 @@ export default function DoingBusiness() {
                 and you may not need to wait.
               </p>
             </div>
-            <ol className="mt-8 grid gap-4">
+            <ul className="mt-8 grid gap-4">
               {[
-                ["1", "Send your request", "Describe the records as specifically as you can."],
-                ["2", "Get a tracking number", "Use it in any follow-up."],
-                ["3", "Response in five business days", "Records, an estimated date, or an explanation."],
-              ].map(([n, t, d]) => (
-                <li key={n} className="flex gap-4">
-                  <span className="w-10 h-10 shrink-0 rounded-full bg-[var(--color-forest)] text-[var(--color-paper)] grid place-items-center font-display text-lg">{n}</span>
-                  <span>
-                    <strong className="block">{t}</strong>
-                    <span className="text-[var(--color-ink-2)]">{d}</span>
-                  </span>
+                ["Send your request", "Describe the records as specifically as you can."],
+                ["Get a tracking number", "Use it in any follow-up."],
+                ["Response in five business days", "Records, an estimated date, or an explanation."],
+              ].map(([t, d]) => (
+                <li key={t} className="border-l-2 border-[var(--color-gold)] pl-4">
+                  <strong className="block">{t}</strong>
+                  <span className="text-[var(--color-ink-2)]">{d}</span>
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
           <RecordsRequest />
         </div>

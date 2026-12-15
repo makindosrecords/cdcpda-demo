@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { PenLine, Camera, Users } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { StoryForm, StoryWall } from "./client";
 
@@ -31,21 +30,17 @@ export default function Alumni() {
       </PageHeader>
 
       <section className="wrap py-16" aria-label="Ways to take part">
-        <ul className="grid md:grid-cols-3 gap-5">
+        <ul className="grid md:grid-cols-3 gap-8 border-t border-[var(--color-rule)] pt-8">
           {[
-            [PenLine, "Write your story", "A few sentences or a few pages: your program, your instructors, where it led."],
-            [Camera, "Add a photo", "Class pictures, certificates, the old building. We’ll ask before we publish."],
-            [Users, "Reconnect", "Join the alumni list for reunions, centennial events and oral history recordings."],
-          ].map(([Icon, t, d]) => {
-            const I = Icon as typeof PenLine;
-            return (
-              <li key={t as string} className="card p-7 grid gap-3 content-start">
-                <I className="text-[var(--color-green-ink)]" aria-hidden="true" />
-                <h2 className="text-2xl">{t as string}</h2>
-                <p className="text-[var(--color-ink-2)]">{d as string}</p>
-              </li>
-            );
-          })}
+            ["Write your story", "A few sentences or a few pages: your program, your instructors, where it led."],
+            ["Add a photo", "Class pictures, certificates, the old building. We’ll ask before we publish."],
+            ["Reconnect", "Join the alumni list for reunions, centennial events and oral history recordings."],
+          ].map(([t, d]) => (
+            <li key={t} className="border-l-2 border-[var(--color-gold)] pl-5 grid gap-2 content-start">
+              <h2 className="text-2xl">{t}</h2>
+              <p className="text-[var(--color-ink-2)]">{d}</p>
+            </li>
+          ))}
         </ul>
       </section>
 

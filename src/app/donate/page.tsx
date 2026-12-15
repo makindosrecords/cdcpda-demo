@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Building, Briefcase, ChevronRight, HandCoins, Megaphone } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { Photo, SectionHead } from "@/components/ui";
 import { GiveBuilder } from "./client";
 
@@ -89,22 +89,18 @@ export default function Donate() {
 
       <section className="wrap py-20" aria-labelledby="more">
         <SectionHead id="more" eyebrow="More ways to give" title="Beyond a gift online" />
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 border-t border-[var(--color-rule)] pt-8">
           {[
-            [Briefcase, "Employer matching", "Many employers match gifts. Ask your HR team, then tell us so we can confirm."],
-            [HandCoins, "In honor or memory", "Dedicate a gift to someone who learned, taught or worshipped in the Central District."],
-            [Building, "Name a space", "Naming opportunities for rooms in The McKinney Center. Ask our development team."],
-            [Megaphone, "Sponsor an event", "Centennial programs, the MLK Opportunity Fair and more."],
-          ].map(([Icon, t, d]) => {
-            const I = Icon as typeof Briefcase;
-            return (
-              <li key={t as string} className="card p-6 grid gap-3 content-start">
-                <I className="text-[var(--color-green-ink)]" aria-hidden="true" />
-                <h3 className="text-xl">{t as string}</h3>
-                <p className="text-[var(--color-ink-2)] text-[0.97rem]">{d as string}</p>
-              </li>
-            );
-          })}
+            ["Employer matching", "Many employers match gifts. Ask your HR team, then tell us so we can confirm."],
+            ["In honor or memory", "Dedicate a gift to someone who learned, taught or worshipped in the Central District."],
+            ["Name a space", "Naming opportunities for rooms in The McKinney Center. Ask our development team."],
+            ["Sponsor an event", "Centennial programs, the MLK Opportunity Fair and more."],
+          ].map(([t, d]) => (
+            <li key={t} className="border-l-2 border-[var(--color-gold)] pl-4 grid gap-2 content-start">
+              <h3 className="text-xl">{t}</h3>
+              <p className="text-[var(--color-ink-2)] text-[0.96rem]">{d}</p>
+            </li>
+          ))}
         </ul>
         <p className="mt-6">
           <Link href="/contact/?topic=Giving#form" className="link">

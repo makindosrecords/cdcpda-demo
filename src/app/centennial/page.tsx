@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, BookOpen, Mic, Captions, FileText } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Photo } from "@/components/ui";
 import { Timeline, CentennialEvents } from "./client";
 import { mckinneyQuotes, LW } from "@/data/timeline";
@@ -52,23 +52,23 @@ export default function Centennial() {
       <section className="wrap py-20 grid gap-10 lg:grid-cols-3" aria-label="Exhibit chapters">
         {[
           {
-            n: "I",
+            era: "1958 – 1965",
             t: "Mount Zion and the Social Gospel",
             b: "From 1958 McKinney led Mount Zion Baptist Church, preaching the Social Gospel and organizing for jobs, schools and open housing across Seattle.",
           },
           {
-            n: "II",
+            era: "1966 – 1974",
             t: "Building SOIC from a church basement",
             b: "In 1966 SOIC began in Mount Zion’s basement. By 1970 nearly a thousand students had found work, and SOIC built a lasting home on Jackson Street.",
           },
           {
-            n: "III",
+            era: "2019 – Today",
             t: "Stewardship for the next century",
             b: "The building became SVI and, after 2019, The McKinney Center for Community & Economic Development—owned outright by the CDCPDA.",
           },
         ].map((c) => (
-          <article key={c.n} className="border-t-4 border-[var(--color-forest)] pt-6">
-            <p className="font-display text-4xl text-[var(--color-gold-ink)]">{c.n}</p>
+          <article key={c.era} className="border-t-2 border-[var(--color-forest)] pt-6">
+            <p className="eyebrow">{c.era}</p>
             <h2 className="text-3xl mt-2">{c.t}</h2>
             <p className="mt-3 text-[var(--color-ink-2)]">{c.b}</p>
           </article>
@@ -114,40 +114,37 @@ export default function Centennial() {
               Each recording is published with captions, a full transcript and the speaker’s permission. New recordings are added in the
               CMS and appear here and on the timeline automatically.
             </p>
-            <ul className="mt-8 grid gap-4">
+            <ul className="mt-8 grid gap-5">
               {[
-                [Mic, "Audio and video", "Hosted on CDCPDA’s own YouTube channel, embedded here"],
-                [Captions, "Captions and transcripts", "Required for every recording, for WCAG 2.1 AA"],
-                [FileText, "Linked to the timeline", "Tag a recording with a year and it joins the timeline"],
-              ].map(([Icon, t, d]) => {
-                const I = Icon as typeof Mic;
-                return (
-                  <li key={t as string} className="flex gap-4">
-                    <I className="text-[var(--color-gold)] shrink-0 mt-1" aria-hidden="true" />
-                    <span>
-                      <strong className="block">{t as string}</strong>
-                      <span className="text-white/75">{d as string}</span>
-                    </span>
-                  </li>
-                );
-              })}
+                ["Audio and video", "Hosted on CDCPDA’s own YouTube channel, embedded here"],
+                ["Captions and transcripts", "Required for every recording, for WCAG 2.1 AA"],
+                ["Linked to the timeline", "Tag a recording with a year and it joins the timeline"],
+              ].map(([t, d]) => (
+                <li key={t} className="border-l-2 border-[var(--color-gold)] pl-4">
+                  <strong className="block">{t}</strong>
+                  <span className="text-white/75">{d}</span>
+                </li>
+              ))}
             </ul>
           </div>
           <div className="grid gap-4">
-            <a href="https://www.youtube.com/@theCDCPDA" rel="noopener" className="group relative block rounded-2xl overflow-hidden">
+            <a href="https://www.youtube.com/@theCDCPDA" target="_blank" rel="noopener noreferrer" className="group relative block rounded-2xl overflow-hidden">
               <Photo src="/img/interview" alt="Two women recording a conversation in front of a wall of historic photographs" className="w-full aspect-video object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
               <span className="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent" aria-hidden="true" />
               <span className="absolute bottom-0 p-5">
                 <span className="chip chip-gold">Watch on YouTube</span>
-                <span className="block font-display text-2xl mt-2">Video by Converge Media on SOIC, SVI and the McKinney Center</span>
+                <span className="block font-display text-2xl mt-2">Video by Converge Media on SOIC, SVI and The McKinney Center</span>
               </span>
             </a>
-            <a href={BIO_PDF} rel="noopener" className="rounded-2xl bg-white/10 hover:bg-white/15 p-5 flex gap-4 items-center">
-              <BookOpen className="text-[var(--color-gold)] shrink-0" aria-hidden="true" />
+            <a href={BIO_PDF} target="_blank" rel="noopener noreferrer" className="rounded-2xl bg-white/10 hover:bg-white/15 p-5 flex gap-4 items-center justify-between">
               <span>
-                <strong className="block">Read the biography (PDF)</strong>
+                <span className="font-sans text-[0.7rem] font-bold uppercase tracking-[0.16em] text-[var(--color-gold)] block mb-1">
+                  Archival Biography · PDF
+                </span>
+                <strong className="block">Read the biography</strong>
                 <span className="text-white/75 text-sm">“We’re Not in Heaven Yet”, Legacy Washington, Office of the Secretary of State</span>
               </span>
+              <ArrowRight className="text-[var(--color-gold)] shrink-0" size={18} aria-hidden="true" />
             </a>
           </div>
         </div>

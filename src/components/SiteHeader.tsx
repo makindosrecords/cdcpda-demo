@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Menu, X, Heart, KeyRound, Megaphone } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { nav } from "@/data/site";
 import { Logo } from "./ui";
 import { useStore } from "@/lib/store";
@@ -50,7 +50,7 @@ export function SiteHeader() {
       {notice.on && (
         <div className="bg-[var(--color-gold)] text-[var(--color-ink)]">
           <p className="wrap flex items-center gap-2 py-2 text-sm font-semibold">
-            <Megaphone size={16} aria-hidden="true" className="shrink-0" />
+            <span aria-hidden="true" className="text-[var(--color-forest)]">◆</span>
             {notice.text}
           </p>
         </div>
@@ -77,8 +77,8 @@ export function SiteHeader() {
               </Link>
             </li>
             <li>
-              <Link className="inline-flex items-center gap-1 font-semibold hover:text-[var(--color-green-ink)]" href="/board-portal/">
-                <KeyRound size={14} aria-hidden="true" /> Board Portal
+              <Link className="font-semibold hover:text-[var(--color-green-ink)] hover:underline" href="/board-portal/">
+                Board Portal
               </Link>
             </li>
           </ul>
@@ -136,7 +136,7 @@ export function SiteHeader() {
             Rent Space
           </Link>
           <Link href="/donate/" className="btn btn-primary btn-sm">
-            <Heart size={16} aria-hidden="true" /> Donate
+            Donate
           </Link>
           <button
             type="button"
@@ -177,7 +177,7 @@ export function SiteHeader() {
               </div>
             ))}
             <Link href="/board-portal/" className="btn btn-primary">
-              <KeyRound size={18} aria-hidden="true" /> Board Portal
+              Board Portal
             </Link>
           </nav>
         </div>

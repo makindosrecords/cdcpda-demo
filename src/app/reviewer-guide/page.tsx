@@ -7,12 +7,12 @@ import { findings } from "@/data/audit";
 export const metadata: Metadata = { title: "Reviewer Guide" };
 
 const tryThis = [
-  ["Rent a room in two minutes", "Filter by group size, get a cost estimate, send an inquiry and get a reference number.", "/rent-space/"],
-  ["Edit the site as staff", "Change a room rate or add an event in the Staff CMS, then reload the public page.", "/admin/#rooms"],
-  ["Publish an alumni story", "Submit a story, approve it in the CMS moderation queue, and watch it appear on the wall and timeline.", "/alumni/#share"],
-  ["Find a public record", "Search agendas, minutes and bylaws by keyword, or file a records request with a tracking number.", "/meetings/#archive"],
-  ["Sign in to the Board Portal", "Two-step sign-in with the demo credentials, then RSVP to the next meeting.", "/board-portal/"],
-  ["Follow a gift", "Choose an amount and a cause, and see exactly where the donor goes next and why.", "/donate/"],
+  ["Rent Space", "Rent a room in two minutes", "Filter by group size, get a cost estimate, send an inquiry and get a reference number.", "/rent-space/"],
+  ["Staff CMS", "Edit the site as staff", "Change a room rate or add an event in the Staff CMS, then reload the public page.", "/admin/#rooms"],
+  ["Alumni Queue", "Publish an alumni story", "Submit a story, approve it in the CMS moderation queue, and watch it appear on the wall and timeline.", "/alumni/#share"],
+  ["Public Records", "Find a public record", "Search agendas, minutes and bylaws by keyword, or file a records request with a tracking number.", "/meetings/#archive"],
+  ["Board Portal", "Sign in to the Board Portal", "Two-step sign-in with the demo credentials, then RSVP to the next meeting.", "/board-portal/"],
+  ["Donate Flow", "Follow a gift", "Choose an amount and a cause, and see exactly where the donor goes next and why.", "/donate/"],
 ];
 
 const coverage: [string, string, string][] = [
@@ -77,11 +77,11 @@ export default function Guide() {
         <h2 id="try" className="display-lg mb-8">
           Six things to try, about five minutes
         </h2>
-        <ol className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {tryThis.map(([t, d, h], i) => (
+        <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {tryThis.map(([tag, t, d, h]) => (
             <li key={t}>
-              <Link href={h} className="card p-6 h-full grid gap-3 content-start hover:bg-white group">
-                <span className="font-display text-4xl text-[var(--color-gold-ink)]">{i + 1}</span>
+              <Link href={h} className="card p-6 h-full grid gap-3 content-start border-t-2 border-t-[var(--color-forest)] hover:bg-white group">
+                <span className="eyebrow">{tag}</span>
                 <h3 className="text-2xl">{t}</h3>
                 <p className="text-[var(--color-ink-2)]">{d}</p>
                 <span className="font-bold text-[var(--color-green-ink)] inline-flex items-center gap-1.5">
@@ -90,7 +90,7 @@ export default function Guide() {
               </Link>
             </li>
           ))}
-        </ol>
+        </ul>
       </section>
 
       <section className="bg-[var(--color-paper-2)] py-20" aria-labelledby="cov">

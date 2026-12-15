@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Heart, DoorOpen, MessageSquareQuote, CalendarDays } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { site } from "@/data/site";
@@ -43,25 +43,26 @@ export default function StayInvolved() {
           <h2 id="ways" className="display-lg mb-10">
             Other ways in
           </h2>
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--color-rule)] rounded-2xl overflow-hidden border border-[var(--color-rule)]">
             {[
-              [CalendarDays, "Attend a board meeting", "Third Wednesday, 6 to 8 PM. Public comment is welcome.", "/meetings/"],
-              [Heart, "Give monthly", "Steady support for programs and preservation.", "/donate/"],
-              [DoorOpen, "Host something here", "Book a room for your next meeting or celebration.", "/rent-space/"],
-              [MessageSquareQuote, "Share an alumni story", "Add your SOIC or SVI memories to the archive.", "/alumni/"],
-            ].map(([Icon, t, d, h]) => {
-              const I = Icon as typeof Heart;
-              return (
-                <li key={t as string}>
-                  <Link href={h as string} className="card p-6 h-full grid gap-3 content-start hover:bg-white group">
-                    <I className="text-[var(--color-green-ink)]" aria-hidden="true" />
-                    <h3 className="text-xl">{t as string}</h3>
-                    <p className="text-[var(--color-ink-2)] text-[0.97rem]">{d as string}</p>
-                    <ArrowRight aria-hidden="true" size={18} className="text-[var(--color-green-ink)] transition-transform group-hover:translate-x-1" />
-                  </Link>
-                </li>
-              );
-            })}
+              ["Public meetings", "Attend a board meeting", "Third Wednesday, 6 to 8 PM. Public comment is welcome.", "/meetings/"],
+              ["Monthly giving", "Give monthly", "Steady support for programs and preservation.", "/donate/"],
+              ["Space rentals", "Host something here", "Book a room for your next meeting or celebration.", "/rent-space/"],
+              ["SOIC & SVI", "Share an alumni story", "Add your SOIC or SVI memories to the archive.", "/alumni/"],
+            ].map(([tag, t, d, h]) => (
+              <li key={t} className="bg-[var(--color-paper)]">
+                <Link href={h} className="p-6 h-full flex flex-col gap-2.5 hover:bg-white transition-colors group">
+                  <span className="font-sans text-[0.7rem] font-bold uppercase tracking-[0.16em] text-[var(--color-green-ink)]">
+                    {tag}
+                  </span>
+                  <h3 className="text-xl">{t}</h3>
+                  <p className="text-[var(--color-ink-2)] text-[0.95rem] flex-1">{d}</p>
+                  <span className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-[var(--color-green-ink)]">
+                    Learn more <ArrowRight aria-hidden="true" size={16} className="transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </section>

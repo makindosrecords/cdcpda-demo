@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Heart, DoorOpen, FileSearch, MessageSquareQuote, Building2, Users, Landmark, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Photo, SectionHead, SampleTag } from "@/components/ui";
 import { HomeHero } from "@/components/HomeHero";
 import { NextMeeting } from "@/components/EventBits";
@@ -10,28 +10,36 @@ import { mckinneyQuotes, LW } from "@/data/timeline";
 
 const doors = [
   {
-    icon: Heart,
+    photo: "/img/gala",
+    alt: "Community members celebrating at a CDCPDA gathering",
+    tag: "Giving",
     title: "Give",
     body: "Start a monthly gift or give once. We explain every step before you leave our site.",
     cta: "Ways to give",
     href: "/donate/",
   },
   {
-    icon: DoorOpen,
+    photo: "/img/boardroom-elders",
+    alt: "Community elders gathered in a wood-paneled room at The McKinney Center",
+    tag: "Spaces",
     title: "Rent space",
     body: "Rooms for 8 to 180 people, with capacities and rates listed and an inquiry form that takes two minutes.",
     cta: "Find a room",
     href: "/rent-space/",
   },
   {
-    icon: FileSearch,
+    photo: "/img/aerial-green",
+    alt: "The McKinney Center for Community & Economic Development in the Central District",
+    tag: "Public Authority",
     title: "Find public records",
     body: "Agendas, minutes, bylaws and open RFPs in one searchable place, plus public records requests.",
     cta: "Search the record",
     href: "/meetings/",
   },
   {
-    icon: MessageSquareQuote,
+    photo: "/img/interview",
+    alt: "An oral history conversation recorded in front of historic photographs",
+    tag: "Centennial Archive",
     title: "Share an SOIC / SVI story",
     body: "Trained here, taught here, or grew up nearby? Add your story to the centennial archive.",
     cta: "Share your story",
@@ -83,21 +91,31 @@ export default function Home() {
           <h2 id="doors-title" className="sr-only">
             What brings you here
           </h2>
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {doors.map(({ icon: Icon, ...d }) => (
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {doors.map((d) => (
               <li key={d.title}>
                 <Link
                   href={d.href}
-                  className="group card h-full p-6 flex flex-col gap-3 transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-22px_rgba(20,32,26,0.55)]"
+                  className="group card overflow-hidden h-full flex flex-col transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-22px_rgba(20,32,26,0.55)]"
                 >
-                  <span className="w-11 h-11 rounded-full bg-[var(--color-green-wash)] text-[var(--color-green-ink)] grid place-items-center">
-                    <Icon size={22} aria-hidden="true" />
+                  <span className="block overflow-hidden aspect-[16/10] bg-[var(--color-forest)]">
+                    <Photo
+                      src={d.photo}
+                      alt={d.alt}
+                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
                   </span>
-                  <h3 className="text-2xl">{d.title}</h3>
-                  <p className="text-[var(--color-ink-2)] text-[0.98rem] flex-1">{d.body}</p>
-                  <span className="font-bold text-[var(--color-green-ink)] inline-flex items-center gap-1.5">
-                    {d.cta} <ArrowRight size={17} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
-                  </span>
+                  <div className="p-5 flex-1 flex flex-col gap-2">
+                    <span className="font-sans text-[0.7rem] font-bold uppercase tracking-[0.16em] text-[var(--color-green-ink)]">
+                      {d.tag}
+                    </span>
+                    <h3 className="text-2xl">{d.title}</h3>
+                    <p className="text-[var(--color-ink-2)] text-[0.95rem] flex-1">{d.body}</p>
+                    <span className="mt-2 font-bold text-[var(--color-green-ink)] inline-flex items-center gap-1.5">
+                      {d.cta} <ArrowRight size={17} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </div>
                 </Link>
               </li>
             ))}
@@ -176,8 +194,17 @@ export default function Home() {
               alt="Young adults in a classroom at The McKinney Center"
               className="col-span-2 row-span-3 w-full h-full object-cover rounded-2xl"
             />
-            <div className="col-span-4 row-span-2 rounded-2xl bg-[var(--color-gold-wash)] p-5 flex items-center gap-4">
-              <Building2 aria-hidden="true" className="text-[var(--color-gold-ink)] shrink-0" size={34} />
+            <div className="col-span-4 row-span-2 rounded-2xl bg-[var(--color-gold-wash)] p-5 flex items-center gap-4 border border-[var(--color-gold)]/40">
+              {/* Bespoke 6-story McKinney Center architectural elevation mark */}
+              <svg aria-hidden="true" viewBox="0 0 36 44" fill="none" className="w-9 h-11 shrink-0 text-[var(--color-gold-ink)]">
+                <rect x="4" y="4" width="28" height="36" rx="2" stroke="currentColor" strokeWidth="1.5" />
+                <line x1="8" y1="10" x2="28" y2="10" stroke="currentColor" strokeWidth="1.2" />
+                <line x1="8" y1="15" x2="28" y2="15" stroke="currentColor" strokeWidth="1.2" />
+                <line x1="8" y1="20" x2="28" y2="20" stroke="currentColor" strokeWidth="1.2" />
+                <line x1="8" y1="25" x2="28" y2="25" stroke="currentColor" strokeWidth="1.2" />
+                <line x1="8" y1="30" x2="28" y2="30" stroke="currentColor" strokeWidth="1.2" />
+                <line x1="2" y1="40" x2="34" y2="40" stroke="currentColor" strokeWidth="1.6" />
+              </svg>
               <p className="text-[var(--color-ink)] font-semibold leading-snug">
                 The CDCPDA owns the building outright—a permanent home for Central District organizations.
               </p>
@@ -215,10 +242,10 @@ export default function Home() {
             </dl>
             <div className="mt-10 flex flex-wrap gap-3">
               <Link href="/tenants/" className="btn btn-primary">
-                <Users size={18} aria-hidden="true" /> Tenant directory
+                Tenant directory <ArrowRight size={17} aria-hidden="true" />
               </Link>
               <Link href="/mckinney-center/" className="btn btn-ghost">
-                <Landmark size={18} aria-hidden="true" /> About the building
+                About the building
               </Link>
             </div>
           </div>
@@ -326,7 +353,7 @@ export default function Home() {
             </p>
             <div>
               <Link href="/donate/" className="btn btn-gold mt-8">
-                <Heart size={18} aria-hidden="true" /> Become a monthly donor
+                Become a monthly donor <ArrowRight size={18} aria-hidden="true" />
               </Link>
             </div>
           </div>
