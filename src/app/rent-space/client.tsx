@@ -143,7 +143,7 @@ export function RentExperience() {
         </div>
 
         <p aria-live="polite" className="font-semibold text-[var(--color-ink-2)] mb-5">
-          {list.length} {list.length === 1 ? "room fits" : "rooms fit"}
+          {`${list.length} ${list.length === 1 ? "room fits" : "rooms fit"}`}
         </p>
 
         <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -276,7 +276,7 @@ export function RentExperience() {
                   {addOns.map((a) => (
                     <label key={a.id} className="check text-white/90">
                       <input type="checkbox" checked={extras.includes(a.id)} onChange={(e) => setExtras(e.target.checked ? [...extras, a.id] : extras.filter((x) => x !== a.id))} />
-                      {a.label} · {money(a.price)} {a.unit}
+                      {`${a.label} · ${money(a.price)} ${a.unit}`}
                     </label>
                   ))}
                 </fieldset>
@@ -433,7 +433,7 @@ export function VirtualTour() {
       </div>
       <div>
         <p className="text-sm font-semibold text-[var(--color-ink-3)]" aria-live="polite">
-          Stop {i + 1} of {stops.length}
+          {`Stop ${i + 1} of ${stops.length}`}
         </p>
         <h3 className="display-md mt-1">{s.title}</h3>
         <p className="text-[var(--color-ink-2)] mt-2">{s.body}</p>
@@ -446,7 +446,7 @@ export function VirtualTour() {
                 onClick={() => setI(n)}
                 className="w-full text-left rounded-xl px-4 py-3 font-semibold border border-[var(--color-rule)] hover:bg-white aria-[current=step]:bg-[var(--color-forest)] aria-[current=step]:text-[var(--color-paper)]"
               >
-                {n + 1}. {st.title}
+                {`${n + 1}. ${st.title}`}
               </button>
             </li>
           ))}

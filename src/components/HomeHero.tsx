@@ -95,6 +95,7 @@ export function HomeHero() {
             </p>
             <h1
               id="hero-title"
+              aria-label="Six stories on Jackson Street, open to the Central District."
               className="mt-3 text-[clamp(2.2rem,4.1vw,3.65rem)] leading-[1.04] text-white"
             >
               {"Six stories on Jackson Street, "}

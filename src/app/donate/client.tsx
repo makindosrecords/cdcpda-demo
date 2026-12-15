@@ -176,31 +176,26 @@ export function GiveBuilder() {
         </div>
 
         <button className="btn btn-primary text-lg min-h-14" disabled={value < 1}>
-          <Heart size={20} aria-hidden="true" /> Continue: ${value || 0}
-          {cadence === "monthly" ? " a month" : ""}
+          <Heart size={20} aria-hidden="true" />
+          {`Continue: $${value || 0}${cadence === "monthly" ? " a month" : ""}`}
         </button>
       </form>
 
       <aside className="lg:sticky lg:top-32 rounded-[24px] bg-[var(--color-forest)] on-dark text-[var(--color-paper)] p-8 grid gap-4" aria-live="polite">
         <p className="eyebrow">Your gift</p>
         <p className="font-display text-6xl text-[var(--color-gold)]">
-          ${value || 0}
-          <span className="text-2xl text-white/70">{cadence === "monthly" ? "/mo" : ""}</span>
+          {`$${value || 0}`}
+          {cadence === "monthly" && <span className="text-2xl text-white/70">/mo</span>}
         </p>
         <p className="text-lg">
-          {impact[value] ? (
-            <>
-              {cadence === "monthly" ? "Every month, this " : "This "}
-              {impact[value]}.
-            </>
-          ) : (
-            <>Every dollar goes to {fundLabel.toLowerCase()}.</>
-          )}
+          {impact[value]
+            ? `${cadence === "monthly" ? "Every month, this " : "This "}${impact[value]}.`
+            : `Every dollar goes to ${fundLabel.toLowerCase()}.`}
         </p>
         {cadence === "monthly" && value > 0 && (
-          <p className="text-white/75 border-t border-white/15 pt-4">That’s ${value * 12} over a year of steady support.</p>
+          <p className="text-white/75 border-t border-white/15 pt-4">{`That’s $${value * 12} over a year of steady support.`}</p>
         )}
-        <p className="text-sm text-white/65">Impact figures are samples for the demo. You finish on {dest.name}.</p>
+        <p className="text-sm text-white/65">{`Impact figures are samples for the demo. You finish on ${dest.name}.`}</p>
       </aside>
     </div>
   );

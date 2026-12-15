@@ -7,6 +7,12 @@ import { useNow, toDate, fmtDate, fmtDay, agendaPostDate } from "@/lib/dates";
 import type { RecordDoc } from "@/data/records";
 import { SampleTag } from "@/components/ui";
 
+function openRecordDoc(id: string) {
+  if (typeof window === "undefined") return;
+  window.history.replaceState(null, "", `#doc-${id}`);
+  window.dispatchEvent(new CustomEvent("cdcpda:open-doc", { detail: id }));
+}
+
 export function MeetingSchedule() {
   const { events, records } = useStore();
   const now = useNow();
@@ -27,7 +33,14 @@ export function MeetingSchedule() {
             </div>
             <p className="text-sm">
               {agenda ? (
-                <a href={`#doc-${agenda.id}`} className="link">
+                <a
+                  href={`#doc-${agenda.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openRecordDoc(agenda.id);
+                  }}
+                  className="link"
+                >
                   Agenda posted
                 </a>
               ) : past ? (
@@ -56,16 +69,39 @@ export function RecordsArchive() {
   useEffect(() => {
     const p = new URLSearchParams(window.location.search).get("q");
     if (p) setQ(p);
-    const open = () => {
-      const h = window.location.hash;
-      if (h.startsWith("#doc-")) {
-        const d = records.find((r) => `#doc-${r.id}` === h);
-        if (d) setDoc(d);
-      }
+    const openById = (id: string) => {
+      const d = records.find((r) => r.id === id);
+      if (d) setDoc(d);
     };
-    open();
-    window.addEventListener("hashchange", open);
-    return () => window.removeEventListener("hashchange", open);
+    const openFromHash = () => {
+      const h = window.location.hash;
+      if (h.startsWith("#doc-")) openById(h.slice(5));
+    };
+    const onCustom = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      if (id) openById(id);
+    };
+    const onDocLinkClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      const a = target?.closest<HTMLAnchorElement>('a[href*="#doc-"]');
+      if (!a) return;
+      try {
+        const url = new URL(a.href, window.location.href);
+        if (url.pathname.replace(/\/$/, "") === window.location.pathname.replace(/\/$/, "") && url.hash.startsWith("#doc-")) {
+          e.preventDefault();
+          openRecordDoc(url.hash.slice(5));
+        }
+      } catch {}
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    window.addEventListener("cdcpda:open-doc", onCustom);
+    document.addEventListener("click", onDocLinkClick);
+    return () => {
+      window.removeEventListener("hashchange", openFromHash);
+      window.removeEventListener("cdcpda:open-doc", onCustom);
+      document.removeEventListener("click", onDocLinkClick);
+    };
   }, [records]);
 
   useEffect(() => {
@@ -119,12 +155,12 @@ export function RecordsArchive() {
         </div>
       </div>
       <p aria-live="polite" className="font-semibold text-[var(--color-ink-2)]">
-        {list.length} {list.length === 1 ? "document" : "documents"}
+        {`${list.length} ${list.length === 1 ? "document" : "documents"}`}
       </p>
       <ul className="grid gap-3">
         {list.map((r) => (
           <li key={r.id}>
-            <button type="button" onClick={() => (window.location.hash = `doc-${r.id}`)} className="card w-full text-left p-5 md:p-6 grid sm:grid-cols-[auto_1fr_auto] gap-4 items-start hover:bg-white">
+            <button type="button" onClick={() => openRecordDoc(r.id)} className="card w-full text-left p-5 md:p-6 grid sm:grid-cols-[auto_1fr_auto] gap-4 items-start hover:bg-white">
               <FileText className="text-[var(--color-green-ink)] mt-1" aria-hidden="true" />
               <span className="grid gap-1">
                 <span className="font-display text-xl">{r.title}</span>

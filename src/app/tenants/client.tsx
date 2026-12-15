@@ -57,7 +57,7 @@ export function TenantBrowser() {
       </div>
 
       <p aria-live="polite" className="font-semibold text-[var(--color-ink-2)]">
-        Showing {list.length} of {tenants.length} organizations
+        {`Showing ${list.length} of ${tenants.length} organizations`}
       </p>
 
       {list.length === 0 ? (
@@ -82,8 +82,7 @@ export function TenantBrowser() {
               <div className="flex flex-wrap items-center gap-2">
                 <span className="chip chip-green">{t.category}</span>
                 <span className="chip">
-                  <Building size={13} aria-hidden="true" /> {t.suite}
-                  {t.floor !== "Roof" && ` · Floor ${t.floor}`}
+                  <Building size={13} aria-hidden="true" /> {`${t.suite}${t.floor !== "Roof" ? ` · Floor ${t.floor}` : ""}`}
                 </span>
               </div>
               <h2 className="text-2xl">{t.name}</h2>
@@ -91,7 +90,7 @@ export function TenantBrowser() {
               {t.url && (
                 <a href={t.url} rel="noopener" className="link inline-flex items-center gap-1.5 text-[0.95rem] justify-self-start">
                   Visit website <ExternalLink size={15} aria-hidden="true" />
-                  <span className="sr-only">for {t.name} (opens their site)</span>
+                  <span className="sr-only">{`for ${t.name} (opens their site)`}</span>
                 </a>
               )}
             </li>

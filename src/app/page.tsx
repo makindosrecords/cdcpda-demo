@@ -66,7 +66,7 @@ export default function Home() {
           </div>
           <div>
             <p className="eyebrow mb-3">A community-owned civic anchor</p>
-            <h2 id="people-title" className="display-md">
+            <h2 id="people-title" className="display-md" aria-label="Built for training, local leadership and belonging.">
               {"Built for training, local leadership "}
               <span className="italic text-[var(--color-gold-ink)]">and belonging.</span>
             </h2>
@@ -213,7 +213,7 @@ export default function Home() {
           </div>
           <div>
             <p className="eyebrow mb-4">The McKinney Center for Community & Economic Development</p>
-            <h2 id="bldg-title" className="display-lg">
+            <h2 id="bldg-title" className="display-lg" aria-label="Six stories of classrooms, offices and gathering space.">
               {"Six stories of classrooms, offices "}
               <span className="italic text-[var(--color-gold-ink)]">and gathering space.</span>
             </h2>
@@ -271,7 +271,7 @@ export default function Home() {
           </figure>
           <div>
             <p className="eyebrow mb-4">The McKinney Centennial · 1926 to 2026</p>
-            <h2 id="cent-title" className="display-lg">
+            <h2 id="cent-title" className="display-lg" aria-label="A hundred years since the man who turned a church basement into a training center.">
               {"A hundred years since the man who turned a church basement "}
               <span className="italic text-[var(--color-gold)]">into a training center.</span>
             </h2>
@@ -333,7 +333,7 @@ export default function Home() {
         <div className="grid lg:grid-cols-2">
           <div className="px-6 py-16 sm:px-10 md:px-16 lg:py-20 lg:pl-[max(2.5rem,calc((100vw-1240px)/2+1.25rem))] lg:pr-14 flex flex-col justify-center">
             <p className="eyebrow mb-4">Monthly giving</p>
-            <h2 id="give-title" className="display-lg">
+            <h2 id="give-title" className="display-lg" aria-label="It started in a church basement in 1966. Help fund the next hundred years.">
               {"It started in a church basement in 1966. "}
               <span className="italic text-[var(--color-gold)]">Help fund the next hundred years.</span>
             </h2>
@@ -376,7 +376,7 @@ export default function Home() {
           <div className="p-7 md:p-10 flex flex-col justify-between gap-6 bg-[var(--color-paper)]">
             <div>
               <p className="eyebrow mb-3">Visit the Central District</p>
-              <h2 id="map-title" className="display-md">
+              <h2 id="map-title" className="display-md" aria-label="Right at 22nd and South Jackson.">
                 {"Right at 22nd & "}
                 <span className="italic text-[var(--color-gold-ink)]">South Jackson.</span>
               </h2>
