@@ -86,7 +86,7 @@ export function NextMeeting({ dark = false }: { dark?: boolean }) {
   const { upcoming, now } = useEventSplit();
   const m = upcoming.find((e) => e.category === "Public Board Meeting");
   if (!m) return null;
-  const agendaPosted = toDate(m.start).getTime() - now < 24 * 3600_000;
+  const agendaPosted = toDate(m.start).getTime() - now <= 72 * 3600_000;
   return (
     <div className="grid gap-1">
       <p className={`text-sm font-bold uppercase tracking-wider ${dark ? "text-[var(--color-gold)]" : "text-[var(--color-green-ink)]"}`}>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { MapPin, Car, Mail, Clock } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
+import { SafeMap } from "@/components/SafeMap";
 import { ContactForm } from "./client";
 import { site } from "@/data/site";
 
@@ -64,12 +65,7 @@ export default function Contact() {
               </div>
             </li>
           </ul>
-          <iframe
-            title="Map showing the McKinney Center at 2120 S Jackson St"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=-122.3075%2C47.5965%2C-122.2985%2C47.6015&layer=mapnik&marker=47.59906%2C-122.30296"
-            loading="lazy"
-            className="w-full h-72 rounded-2xl border border-[var(--color-rule)]"
-          />
+          <SafeMap className="w-full h-72 rounded-2xl border border-[var(--color-rule)]" />
         </div>
         <div id="form" className="scroll-mt-28">
           <ContactForm />

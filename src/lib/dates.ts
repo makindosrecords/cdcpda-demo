@@ -33,8 +33,10 @@ export function fmtRange(start: string, end?: string) {
 }
 
 export function daysUntil(iso: string, now: number) {
-  const ms = toDate(iso).getTime() - now;
-  return Math.ceil(ms / 86_400_000);
+  const targetDay = new Date(`${iso.slice(0, 10)}T00:00:00-08:00`).getTime();
+  const nowStr = new Date(now).toLocaleDateString("en-CA", tz); // YYYY-MM-DD in Pacific time
+  const todayStart = new Date(`${nowStr}T00:00:00-08:00`).getTime();
+  return Math.round((targetDay - todayStart) / 86_400_000);
 }
 
 export function relDays(iso: string, now: number) {

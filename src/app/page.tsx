@@ -4,6 +4,7 @@ import { Photo, SectionHead } from "@/components/ui";
 import { HomeHero } from "@/components/HomeHero";
 import { NextMeeting } from "@/components/EventBits";
 import { CountUp } from "@/components/MotionAndGrid";
+import { SafeMap } from "@/components/SafeMap";
 import { HomeEvents, OpenRfp, TenantCount } from "./home-client";
 import { site } from "@/data/site";
 import { mckinneyQuotes, LW } from "@/data/timeline";
@@ -34,7 +35,7 @@ const doors = [
     title: "Find public records",
     body: "Agendas, minutes, bylaws and open RFPs in one searchable place, plus public records requests.",
     cta: "Search the record",
-    href: "/meetings/",
+    href: "/doing-business/#records",
   },
   {
     photo: "/img/interview",
@@ -57,8 +58,8 @@ export default function Home() {
         <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] items-center">
           <div className="overflow-hidden rounded-[22px] shadow-[var(--shadow-card)]">
             <Photo
-              src="/img/stairwell-group"
-              alt="Central District community members and resident partners gathered on the main stairs inside The McKinney Center for Community & Economic Development"
+              src="/img/community-outdoor"
+              alt="CDCPDA staff and Central District partners smiling together at a neighborhood community event"
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="w-full aspect-[16/10] object-cover"
             />
@@ -356,8 +357,8 @@ export default function Home() {
           </div>
           <div className="relative min-h-[360px] lg:min-h-[560px]">
             <Photo
-              src="/img/stairwell-crowd"
-              alt="A large crowd of Central District neighbors gathered on The McKinney Center stairs"
+              src="/img/lounge-group"
+              alt="Central District neighbors gathered in conversation inside The McKinney Center"
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="absolute inset-0 w-full h-full object-cover"
             />
@@ -389,12 +390,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <iframe
-            title="Interactive street map of The McKinney Center at 2120 S Jackson St, Seattle"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=-122.3075%2C47.5968%2C-122.2985%2C47.6012&layer=mapnik&marker=47.59906%2C-122.30296"
-            loading="lazy"
-            className="w-full min-h-[280px] h-full border-0"
-          />
+          <SafeMap className="w-full min-h-[280px] h-full" />
         </div>
       </section>
 

@@ -13,11 +13,13 @@ export default function Meetings() {
         eyebrow="Public Authority · Meeting Minutes & Agendas"
         title="The public record of the board"
         crumbs={[{ label: "Public Authority", href: "/doing-business/" }]}
+        image="/img/boardroom-elders"
+        imageAlt="Community leaders gathered inside The McKinney Center for Community & Economic Development"
         intro={
           <p>
             The board of the Central District Community Preservation & Development Authority (CDCPDA) meets in public on the third
             Wednesday of each month, 6:00 to 8:00 PM, at The McKinney Center for Community & Economic Development. Agendas are posted
-            at least 24 hours before each meeting, and minutes once approved.
+            at least 48 hours before each meeting, and minutes once approved.
           </p>
         }
       >

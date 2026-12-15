@@ -11,13 +11,14 @@ export default function Tenants() {
     <>
       <PageHeader
         eyebrow="The McKinney Center · Tenant Directory"
-        title="Who works at the McKinney Center"
+        title="Who works at The McKinney Center"
         crumbs={[{ label: "The McKinney Center", href: "/mckinney-center/" }]}
+        image="/img/outreach-table"
+        imageAlt="Resident organizations and community partners at a McKinney Center outreach table"
         intro={
           <p>
             Organizations in residence at The McKinney Center for Community & Economic Development, the building owned and stewarded by
-            the Central District Community Preservation & Development Authority (CDCPDA). Tenants update their own listings through a
-            form that staff approve.
+            the Central District Community Preservation & Development Authority (CDCPDA).
           </p>
         }
       >

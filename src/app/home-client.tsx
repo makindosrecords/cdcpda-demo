@@ -37,7 +37,7 @@ export function OpenRfp() {
   return (
     <div className="grid gap-1">
       <p className="text-sm font-bold uppercase tracking-wider text-[var(--color-green-ink)]">
-        Open RFP · closes {d <= 1 ? "today" : `in ${d} days`}
+        {`Open RFP · closes ${d <= 0 ? "today" : d === 1 ? "tomorrow" : `in ${d} days`}`}
       </p>
       <p className="font-display text-2xl leading-tight">{s.title}</p>
       <p className="text-[var(--color-ink-2)]">Proposals due {fmtDate(s.due.slice(0, 10))}.</p>
